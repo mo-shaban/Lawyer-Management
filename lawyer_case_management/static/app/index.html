@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="__CSRF__">
+  <meta name="theme-color" content="#1F3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>إدارة المكتب</title>
+  <link rel="manifest" href="/lawyer_case_management/static/app/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/lawyer_case_management/static/app/icons/icon-192.png">
+  <link rel="stylesheet" href="/lawyer_case_management/static/app/style.css">
+</head>
+<body>
+  <header class="topbar"><h1 id="title">الرئيسية</h1></header>
+  <main id="view" class="content"><p class="loading">جاري التحميل...</p></main>
+  <nav class="tabbar">
+    <a href="#/home" data-tab="home">🏠<span>الرئيسية</span></a>
+    <a href="#/cases" data-tab="cases">⚖️<span>القضايا</span></a>
+    <a href="#/hearings" data-tab="hearings">📅<span>الجلسات</span></a>
+    <a href="#/tasks" data-tab="tasks">✅<span>المهام</span></a>
+  </nav>
+  <script src="/lawyer_case_management/static/app/app.js"></script>
+</body>
+</html>

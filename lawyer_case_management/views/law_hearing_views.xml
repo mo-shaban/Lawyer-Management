@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_law_hearing_list" model="ir.ui.view">
+        <field name="name">law.hearing.list</field>
+        <field name="model">law.hearing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="hearing_date"/>
+                <field name="case_id"/>
+                <field name="client_id"/>
+                <field name="court_id"/>
+                <field name="lawyer_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_law_hearing_form" model="ir.ui.view">
+        <field name="name">law.hearing.form</field>
+        <field name="model">law.hearing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-primary" invisible="state != 'scheduled'"/>
+                    <button name="action_postpone" type="object" string="Postpone"
+                            invisible="state != 'scheduled'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="case_id"/>
+                            <field name="client_id"/>
+                            <field name="court_id"/>
+                            <field name="lawyer_id"/>
+                        </group>
+                        <group>
+                            <field name="hearing_date"/>
+                            <field name="reminder_sent"/>
+                        </group>
+                    </group>
+                    <group string="Outcome">
+                        <field name="outcome" nolabel="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_law_hearing_search" model="ir.ui.view">
+        <field name="name">law.hearing.search</field>
+        <field name="model">law.hearing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="case_id"/>
+                <field name="client_id"/>
+                <field name="court_id"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="Scheduled Only" name="scheduled_only" domain="[('state', '!=', 'cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Court" name="group_court" context="{'group_by': 'court_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_law_hearing" model="ir.actions.act_window">
+        <field name="name">Hearings</field>
+        <field name="res_model">law.hearing</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_law_hearing_search"/>
+    </record>
+</odoo>

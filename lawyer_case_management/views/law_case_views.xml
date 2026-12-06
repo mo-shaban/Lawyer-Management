@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_law_case_list" model="ir.ui.view">
+        <field name="name">law.case.list</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="client_id"/>
+                <field name="case_type"/>
+                <field name="court_id"/>
+                <field name="lawyer_id"/>
+                <field name="fee_due" sum="Total Due"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_law_case_form" model="ir.ui.view">
+        <field name="name">law.case.form</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Open Case"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close Case"
+                            invisible="state in ('closed', 'draft')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,open,pending,won,lost,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_print_report" type="object" class="oe_stat_button"
+                                icon="fa-print" string="Case Report"/>
+                        <button name="action_view_hearings" type="object" class="oe_stat_button"
+                                icon="fa-gavel">
+                            <field name="hearing_count" widget="statinfo" string="Hearings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="title" placeholder="Case title..."/></h2>
+                    </div>
+                    <group>
+                        <group string="Parties">
+                            <field name="client_id"/>
+                            <field name="opposing_party"/>
+                        </group>
+                        <group string="Case Details">
+                            <field name="case_type"/>
+                            <field name="court_id"/>
+                            <field name="lawyer_id"/>
+                            <field name="filing_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Hearings" name="hearings">
+                            <field name="hearing_ids">
+                                <list editable="bottom">
+                                    <field name="hearing_date"/>
+                                    <field name="court_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="outcome"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <field name="document_ids">
+                                <list editable="bottom">
+                                    <field name="document_date"/>
+                                    <field name="name"/>
+                                    <field name="document_type"/>
+                                    <field name="attachment" filename="attachment_name"/>
+                                    <field name="attachment_name" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Fees" name="fees">
+                            <group>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="fee_total"/>
+                                <field name="fee_paid"/>
+                                <field name="fee_due"/>
+                                <field name="expense_total"/>
+                                <field name="profit"/>
+                            </group>
+                        </page>
+                        <page string="Tasks" name="tasks">
+                            <field name="task_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="deadline"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="is_overdue" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Expenses" name="expenses">
+                            <field name="expense_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <separator/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_law_case_search" model="ir.ui.view">
+        <field name="name">law.case.search</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="client_id"/>
+                <field name="opposing_party"/>
+                <separator/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Pending Judgment" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter string="My Cases" name="my_cases" domain="[('lawyer_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Case Type" name="group_type" context="{'group_by': 'case_type'}"/>
+                    <filter string="Court" name="group_court" context="{'group_by': 'court_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_law_case" model="ir.actions.act_window">
+        <field name="name">Cases</field>
+        <field name="res_model">law.case</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_law_case_search"/>
+        <field name="context">{'search_default_my_cases': 1}</field>
+    </record>
+</odoo>

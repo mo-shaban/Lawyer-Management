@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_case_summary" model="ir.actions.report">
+        <field name="name">Case Summary</field>
+        <field name="model">law.case</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lawyer_case_management.report_case_summary</field>
+        <field name="report_file">lawyer_case_management.report_case_summary</field>
+        <field name="binding_model_id" ref="model_law_case"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_case_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="case">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="rtl">
+                        <h2><span t-field="case.name"/> - <span t-field="case.title"/></h2>
+                        <table class="table table-sm">
+                            <tr><td>الموكل / Client</td><td><span t-field="case.client_id.name"/></td></tr>
+                            <tr><td>الطرف الآخر / Opposing</td><td><span t-field="case.opposing_party"/></td></tr>
+                            <tr><td>المحكمة / Court</td><td><span t-field="case.court_id.name"/></td></tr>
+                            <tr><td>المحامي / Lawyer</td><td><span t-field="case.lawyer_id.name"/></td></tr>
+                            <tr><td>الحالة / Status</td><td><span t-field="case.state"/></td></tr>
+                        </table>
+                        <h4>الجلسات / Hearings</h4>
+                        <table class="table table-sm">
+                            <thead><tr><th>التاريخ</th><th>الحالة</th><th>النتيجة</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="case.hearing_ids" t-as="h">
+                                    <tr><td><span t-field="h.hearing_date"/></td><td><span t-field="h.state"/></td><td><span t-field="h.outcome"/></td></tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <h4>الأتعاب والمصروفات / Fees and Expenses</h4>
+                        <table class="table table-sm">
+                            <tr><td>إجمالي الأتعاب / Total fees</td><td><span t-field="case.fee_total"/></td></tr>
+                            <tr><td>المدفوع / Paid</td><td><span t-field="case.fee_paid"/></td></tr>
+                            <tr><td>المتبقي / Due</td><td><span t-field="case.fee_due"/></td></tr>
+                            <tr><td>المصروفات / Expenses</td><td><span t-field="case.expense_total"/></td></tr>
+                            <tr><td>الربح / Profit</td><td><span t-field="case.profit"/></td></tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

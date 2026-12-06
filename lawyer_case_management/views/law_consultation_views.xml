@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_law_consultation_list" model="ir.ui.view">
+        <field name="name">law.consultation.request.list</field>
+        <field name="model">law.consultation.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Received"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="case_type"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_law_consultation_form" model="ir.ui.view">
+        <field name="name">law.consultation.request.form</field>
+        <field name="model">law.consultation.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_case" type="object" string="Create Case"
+                            class="btn-primary" invisible="state == 'converted'"/>
+                    <button name="action_contacted" type="object" string="Mark Contacted"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="case_type"/>
+                            <field name="case_id" invisible="not case_id"/>
+                        </group>
+                    </group>
+                    <group string="Details">
+                        <field name="message" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_law_consultation" model="ir.actions.act_window">
+        <field name="name">Consultation Requests</field>
+        <field name="res_model">law.consultation.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

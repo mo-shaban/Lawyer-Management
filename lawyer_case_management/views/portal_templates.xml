@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_cases" name="Portal: Cases entry" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">قضاياي / My Cases</t>
+                <t t-set="url" t-value="'/my/cases'"/>
+                <t t-set="count" t-value="case_count"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_cases" name="My Cases">
+        <t t-call="portal.portal_layout">
+            <h3>قضاياي / My Cases</h3>
+            <p t-if="not cases">لا توجد قضايا حاليًا. / No cases yet.</p>
+            <table t-if="cases" class="table table-sm">
+                <thead>
+                    <tr><th>الرقم</th><th>العنوان</th><th>الحالة</th><th>المتبقي</th></tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="cases" t-as="case">
+                        <tr>
+                            <td><a t-att-href="'/my/cases/%s' % case.id"><span t-field="case.name"/></a></td>
+                            <td><span t-field="case.title"/></td>
+                            <td><span t-field="case.state"/></td>
+                            <td><span t-field="case.fee_due"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </t>
+    </template>
+
+    <template id="portal_my_case_detail" name="Case Detail">
+        <t t-call="portal.portal_layout">
+            <h3><span t-field="case.name"/> - <span t-field="case.title"/></h3>
+            <p><strong>الحالة / Status:</strong> <span t-field="case.state"/></p>
+            <p><strong>المحكمة / Court:</strong> <span t-field="case.court_id.name"/></p>
+            <p><strong>المحامي / Lawyer:</strong> <span t-field="case.lawyer_id.name"/></p>
+
+            <h4>الجلسات / Hearings</h4>
+            <p t-if="not case.hearing_ids">لا توجد جلسات مسجلة.</p>
+            <table t-if="case.hearing_ids" class="table table-sm">
+                <thead><tr><th>التاريخ</th><th>الحالة</th><th>النتيجة</th></tr></thead>
+                <tbody>
+                    <t t-foreach="case.hearing_ids" t-as="hearing">
+                        <tr>
+                            <td><span t-field="hearing.hearing_date"/></td>
+                            <td><span t-field="hearing.state"/></td>
+                            <td><span t-field="hearing.outcome"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <h4>المستندات / Documents</h4>
+            <ul t-if="case.document_ids">
+                <t t-foreach="case.document_ids" t-as="doc">
+                    <li><span t-field="doc.name"/> (<span t-field="doc.document_type"/>)</li>
+                </t>
+            </ul>
+            <p t-else="">لا توجد مستندات.</p>
+
+            <h4>الأتعاب / Fees</h4>
+            <p>الإجمالي: <span t-field="case.fee_total"/> · المدفوع: <span t-field="case.fee_paid"/> · المتبقي: <span t-field="case.fee_due"/></p>
+        </t>
+    </template>
+</odoo>

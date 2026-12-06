@@ -1,0 +1,23 @@
+{
+  "name": "قانوني - إدارة المكتب",
+  "short_name": "المكتب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/law/app",
+  "scope": "/law/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#1F3A5F",
+  "icons": [
+    {
+      "src": "/lawyer_case_management/static/app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/lawyer_case_management/static/app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

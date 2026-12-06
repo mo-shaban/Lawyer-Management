@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_law_court_lawyer,law.court.lawyer,model_law_court,group_law_lawyer,1,0,0,0
+access_law_court_manager,law.court.manager,model_law_court,group_law_manager,1,1,1,1
+access_law_case_lawyer,law.case.lawyer,model_law_case,group_law_lawyer,1,1,1,0
+access_law_case_manager,law.case.manager,model_law_case,group_law_manager,1,1,1,1
+access_law_hearing_lawyer,law.hearing.lawyer,model_law_hearing,group_law_lawyer,1,1,1,0
+access_law_hearing_manager,law.hearing.manager,model_law_hearing,group_law_manager,1,1,1,1
+access_law_document_lawyer,law.case.document.lawyer,model_law_case_document,group_law_lawyer,1,1,1,0
+access_law_document_manager,law.case.document.manager,model_law_case_document,group_law_manager,1,1,1,1
+access_law_expense_lawyer,law.case.expense.lawyer,model_law_case_expense,group_law_lawyer,1,1,1,0
+access_law_expense_manager,law.case.expense.manager,model_law_case_expense,group_law_manager,1,1,1,1
+access_law_task_lawyer,law.task.lawyer,model_law_task,group_law_lawyer,1,1,1,0
+access_law_task_manager,law.task.manager,model_law_task,group_law_manager,1,1,1,1
+access_law_consult_lawyer,law.consultation.request.lawyer,model_law_consultation_request,group_law_lawyer,1,0,0,0
+access_law_consult_manager,law.consultation.request.manager,model_law_consultation_request,group_law_manager,1,1,1,1
