@@ -1,8 +1,6 @@
 {
-  "name": "قانوني - إدارة المكتب",
-  "short_name": "المكتب",
-  "lang": "ar",
-  "dir": "rtl",
+  "name": "Law Firm",
+  "short_name": "Law Firm",
   "start_url": "/law/app",
   "scope": "/law/",
   "display": "standalone",

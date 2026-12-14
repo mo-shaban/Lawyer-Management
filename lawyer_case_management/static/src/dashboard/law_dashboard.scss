@@ -1,0 +1,31 @@
+.o_law_dashboard {
+    .o_law_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 1rem;
+    }
+    .o_law_kpi {
+        border-top: 4px solid $o-action;
+        transition: box-shadow .15s;
+        &:hover { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .1); }
+        &.o_law_warn { border-top-color: $danger; .o_law_kpi_icon { color: $danger; } }
+    }
+    .o_law_kpi_icon { color: $o-action; opacity: .85; }
+    .o_law_kpi_value { font-size: 1.75rem; font-weight: 700; line-height: 1; }
+    .o_law_clickable { cursor: pointer; }
+    .o_law_bar_row {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-bottom: .5rem;
+        cursor: pointer;
+    }
+    .o_law_bar_label { width: 9rem; flex-shrink: 0; }
+    .o_law_bar_track { flex: 1; background: $gray-200; border-radius: 4px; height: .75rem; }
+    .o_law_bar { height: 100%; border-radius: 4px; background: $info; min-width: 2px; }
+    .o_law_bar_won { background: $success; }
+    .o_law_bar_lost { background: $danger; }
+    .o_law_bar_draft, .o_law_bar_closed { background: $gray-500; }
+    .o_law_bar_pending { background: $warning; }
+    .o_law_bar_count { width: 2.5rem; text-align: end; font-weight: 700; }
+}

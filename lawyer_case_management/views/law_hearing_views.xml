@@ -4,14 +4,33 @@
         <field name="name">law.hearing.list</field>
         <field name="model">law.hearing</field>
         <field name="arch" type="xml">
-            <list>
-                <field name="hearing_date"/>
+            <list decoration-muted="state in ('done', 'cancelled')">
+                <field name="hearing_date" options="{'show_seconds': False}"/>
                 <field name="case_id"/>
                 <field name="client_id"/>
                 <field name="court_id"/>
-                <field name="lawyer_id"/>
-                <field name="state" widget="badge"/>
+                <field name="lawyer_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="outcome" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'scheduled'"
+                       decoration-warning="state == 'postponed'"
+                       decoration-success="state == 'done'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_law_hearing_calendar" model="ir.ui.view">
+        <field name="name">law.hearing.calendar</field>
+        <field name="model">law.hearing</field>
+        <field name="arch" type="xml">
+            <calendar string="Hearings" date_start="hearing_date" date_delay="duration"
+                      color="lawyer_id" mode="month" event_open_popup="1" quick_create="0">
+                <field name="case_id"/>
+                <field name="client_id"/>
+                <field name="court_id"/>
+                <field name="lawyer_id" filters="1" avatar_field="avatar_128"/>
+                <field name="state" filters="1"/>
+            </calendar>
         </field>
     </record>
 
@@ -25,28 +44,38 @@
                             class="btn-primary" invisible="state != 'scheduled'"/>
                     <button name="action_postpone" type="object" string="Postpone"
                             invisible="state != 'scheduled'"/>
-                    <button name="action_cancel" type="object" string="Cancel"
+                    <button name="action_cancel" type="object" string="Cancel Hearing"
                             invisible="state in ('done', 'cancelled')"/>
-                    <field name="state" widget="statusbar"/>
+                    <button name="action_reschedule" type="object" string="Back to Scheduled"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,done"/>
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <h1><field name="case_id" placeholder="Case"/></h1>
+                    </div>
                     <group>
                         <group>
-                            <field name="case_id"/>
                             <field name="client_id"/>
                             <field name="court_id"/>
-                            <field name="lawyer_id"/>
+                            <field name="lawyer_id" widget="many2one_avatar_user"/>
                         </group>
                         <group>
-                            <field name="hearing_date"/>
-                            <field name="reminder_sent"/>
+                            <field name="hearing_date" options="{'show_seconds': False}"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="previous_hearing_id" invisible="not previous_hearing_id"/>
+                            <field name="next_hearing_id" invisible="not next_hearing_id"/>
+                            <field name="reminder_sent" groups="base.group_no_one"/>
                         </group>
                     </group>
-                    <group string="Outcome">
-                        <field name="outcome" nolabel="1"/>
+                    <group string="Postponement" invisible="not postpone_reason">
+                        <field name="postpone_reason" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Outcome / Decision">
+                        <field name="outcome" nolabel="1" colspan="2" placeholder="What did the court decide?"/>
                     </group>
                     <group string="Notes">
-                        <field name="notes" nolabel="1"/>
+                        <field name="notes" nolabel="1" colspan="2"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -62,11 +91,19 @@
                 <field name="case_id"/>
                 <field name="client_id"/>
                 <field name="court_id"/>
+                <field name="lawyer_id"/>
+                <filter string="My Hearings" name="mine" domain="[('lawyer_id', '=', uid)]"/>
+                <separator/>
                 <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
-                <filter string="Scheduled Only" name="scheduled_only" domain="[('state', '!=', 'cancelled')]"/>
+                <filter string="Postponed" name="postponed" domain="[('state', '=', 'postponed')]"/>
+                <filter string="Not Cancelled" name="not_cancelled" domain="[('state', '!=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Date" name="hearing_date" date="hearing_date"/>
                 <group expand="0" string="Group By">
                     <filter string="Court" name="group_court" context="{'group_by': 'court_id'}"/>
+                    <filter string="Lawyer" name="group_lawyer" context="{'group_by': 'lawyer_id'}"/>
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Day" name="group_day" context="{'group_by': 'hearing_date:day'}"/>
                 </group>
             </search>
         </field>
@@ -75,7 +112,32 @@
     <record id="action_law_hearing" model="ir.actions.act_window">
         <field name="name">Hearings</field>
         <field name="res_model">law.hearing</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">calendar,list,form</field>
         <field name="search_view_id" ref="view_law_hearing_search"/>
+        <field name="context">{'search_default_not_cancelled': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hearings yet</p>
+            <p>Add hearings from a case; they appear here and in the calendar.</p>
+        </field>
+    </record>
+
+    <record id="view_law_hearing_postpone_wizard_form" model="ir.ui.view">
+        <field name="name">law.hearing.postpone.wizard.form</field>
+        <field name="model">law.hearing.postpone.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Postpone Hearing">
+                <group>
+                    <field name="hearing_id" readonly="1"/>
+                    <field name="new_date"/>
+                    <field name="reason" placeholder="e.g. Court adjourned for the defendant's memorandum"/>
+                    <field name="client_id" invisible="1"/>
+                    <field name="notify_client" invisible="not client_id"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Postpone" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
     </record>
 </odoo>

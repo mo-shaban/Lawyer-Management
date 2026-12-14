@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_hearing_postponed" model="mail.template">
+        <field name="name">Law: Hearing Postponed</field>
+        <field name="model_id" ref="model_law_hearing"/>
+        <field name="subject">{{ object.case_id.name }}: hearing postponed</field>
+        <field name="partner_to">{{ object.client_id.id }}</field>
+        <field name="lang">{{ object.client_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.client_id.name or ''"/>,</p>
+    <p>
+        The hearing of your case <strong t-out="object.case_id.display_name or ''"/>
+        <t t-if="object.previous_hearing_id">
+            scheduled on <t t-out="format_datetime(object.previous_hearing_id.hearing_date, tz=object.client_id.tz, dt_format='medium')"/>
+        </t>
+        has been postponed.
+    </p>
+    <p>
+        Next hearing: <strong t-out="format_datetime(object.hearing_date, tz=object.client_id.tz, dt_format='medium')"/>
+        <t t-if="object.court_id">, <t t-out="object.court_id.name"/></t>
+    </p>
+    <p t-if="object.previous_hearing_id.postpone_reason">
+        Reason: <t t-out="object.previous_hearing_id.postpone_reason"/>
+    </p>
+    <p>Best regards,<br/><t t-out="object.lawyer_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+</odoo>

@@ -1,52 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!--
+        Public law firm page at /law-firm. It does not touch the website homepage:
+        link it from the website menu or the homepage in the website editor.
+        Every section stays editable in the website editor.
+    -->
+    <template id="law_firm_landing" name="Law Firm Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'law-firm'"/>
+            <div id="wrap" class="oe_structure oe_empty o_law_landing">
+                <section class="s_text_block pt-5 pb-5 o_cc o_cc2">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7">
+                                <h1 class="display-5 fw-bold">Legal advice you can rely on</h1>
+                                <p class="lead">Our lawyers handle your case from the first consultation to the final judgment, and keep you informed at every hearing.</p>
+                                <a href="/law-firm/request" class="btn btn-primary btn-lg me-2 mb-2">Request a consultation</a>
+                                <a href="/my/cases" class="btn btn-outline-primary btn-lg mb-2">Follow my case</a>
+                            </div>
+                            <div class="col-lg-5 text-center d-none d-lg-block">
+                                <i class="fa fa-balance-scale text-primary" style="font-size: 9rem;" role="img" aria-label="Justice"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="s_text_block pt-5 pb-4">
+                    <div class="container">
+                        <h2 class="text-center mb-2">Practice areas</h2>
+                        <p class="text-center text-muted mb-5">We represent individuals and companies before every level of court.</p>
+                        <div class="row g-4">
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-file-text-o me-2 text-primary"/>Civil</h3>
+                                <p class="mb-0">Contracts, property, compensation and debt recovery.</p>
+                            </div></div></div>
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-building-o me-2 text-primary"/>Commercial</h3>
+                                <p class="mb-0">Companies, partnerships, commercial disputes and arbitration.</p>
+                            </div></div></div>
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-shield me-2 text-primary"/>Criminal</h3>
+                                <p class="mb-0">Defence at investigation and trial, appeals and complaints.</p>
+                            </div></div></div>
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-users me-2 text-primary"/>Family</h3>
+                                <p class="mb-0">Marriage, divorce, custody, alimony and inheritance.</p>
+                            </div></div></div>
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-briefcase me-2 text-primary"/>Labor</h3>
+                                <p class="mb-0">Employment contracts, dismissal and end-of-service claims.</p>
+                            </div></div></div>
+                            <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+                                <h3 class="h5"><i class="fa fa-university me-2 text-primary"/>Administrative</h3>
+                                <p class="mb-0">Disputes with government bodies, licences and decisions.</p>
+                            </div></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="s_text_block pt-4 pb-5">
+                    <div class="container">
+                        <h2 class="text-center mb-5">How we work</h2>
+                        <div class="row g-4 text-center">
+                            <div class="col-md-3"><div class="display-6 fw-bold text-primary">1</div><p>You send a consultation request</p></div>
+                            <div class="col-md-3"><div class="display-6 fw-bold text-primary">2</div><p>A lawyer studies your case and contacts you</p></div>
+                            <div class="col-md-3"><div class="display-6 fw-bold text-primary">3</div><p>We represent you at every hearing</p></div>
+                            <div class="col-md-3"><div class="display-6 fw-bold text-primary">4</div><p>You follow hearings, documents and fees online</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="s_text_block pt-5 pb-5 o_cc o_cc5 text-center">
+                    <div class="container">
+                        <h2 class="mb-3">Do you need legal advice?</h2>
+                        <p class="mb-4">Leave your details and our team will contact you.</p>
+                        <a href="/law-firm/request" class="btn btn-primary btn-lg">Request a consultation</a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
     <template id="law_request_form" name="Consultation Request Form">
         <t t-call="website.layout">
-            <div class="container mt-4 mb-5" style="max-width: 640px;">
-                <h2>Request a consultation</h2>
-                <p class="text-muted">Leave your details and our office will contact you soon.</p>
-                <t t-if="error"><div class="alert alert-danger" t-esc="error"/></t>
-                <form action="/law-firm/request/submit" method="post">
-                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                    <div class="mb-3">
-                        <label class="form-label">Full name</label>
-                        <input name="name" class="form-control" required="required"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Phone</label>
-                        <input name="phone" type="tel" class="form-control" required="required"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input name="email" type="email" class="form-control"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Case type</label>
-                        <select name="case_type" class="form-select">
-                            <option value="civil">Civil</option>
-                            <option value="criminal">Criminal</option>
-                            <option value="commercial">Commercial</option>
-                            <option value="family">Family</option>
-                            <option value="labor">Labor</option>
-                            <option value="administrative">Administrative</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Details</label>
-                        <textarea name="message" class="form-control" rows="4"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send</button>
-                </form>
+            <div id="wrap">
+                <div class="container mt-4 mb-5" style="max-width: 640px;">
+                    <h2>Request a consultation</h2>
+                    <p class="text-muted">Leave your details and our office will contact you soon.</p>
+                    <div t-if="error" class="alert alert-danger" role="alert" t-esc="error"/>
+                    <form action="/law-firm/request/submit" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="law_name">Full name</label>
+                            <input id="law_name" name="name" class="form-control" required="required"
+                                   maxlength="128" t-att-value="values and values.get('name')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="law_phone">Phone</label>
+                            <input id="law_phone" name="phone" type="tel" class="form-control" required="required"
+                                   maxlength="32" t-att-value="values and values.get('phone')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="law_email">Email</label>
+                            <input id="law_email" name="email" type="email" class="form-control"
+                                   maxlength="128" t-att-value="values and values.get('email')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="law_case_type">Case type</label>
+                            <select id="law_case_type" name="case_type" class="form-select">
+                                <t t-foreach="case_types" t-as="case_type">
+                                    <option t-att-value="case_type[0]" t-esc="case_type[1]"
+                                            t-att-selected="values and values.get('case_type') == case_type[0]"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="law_message">Details</label>
+                            <textarea id="law_message" name="message" class="form-control" rows="4"
+                                      maxlength="4000"><t t-esc="values and values.get('message')"/></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
             </div>
         </t>
     </template>
 
     <template id="law_request_thanks" name="Consultation Request Received">
         <t t-call="website.layout">
-            <div class="container mt-5 mb-5 text-center">
-                <h2>Thank you</h2>
-                <p>We received your request and our team will contact you shortly.</p>
-                <a href="/" class="btn btn-primary">Back to home</a>
+            <div id="wrap">
+                <div class="container mt-5 mb-5 text-center">
+                    <i class="fa fa-check-circle fa-4x text-success mb-3" role="img" aria-label="Sent"/>
+                    <h2>Thank you</h2>
+                    <p>We received your request and our team will contact you shortly.</p>
+                    <a href="/law-firm" class="btn btn-primary">Back</a>
+                </div>
             </div>
         </t>
     </template>

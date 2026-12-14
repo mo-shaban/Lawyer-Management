@@ -1,0 +1,91 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* lawyer_case_management_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 14:10+0000\n"
+"PO-Revision-Date: 2026-12-14 14:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: lawyer_case_management_account
+#. odoo-python
+#: code:addons/lawyer_case_management_account/models/law_case.py:0
+msgid "All the fees of this case are already invoiced."
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management_account.view_law_case_form_account
+msgid "Create Invoice"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_law_case__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_law_case__fee_invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_law_case__invoice_ids
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management_account.view_law_case_form_account
+msgid "Invoices"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model,name:lawyer_case_management_account.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model,name:lawyer_case_management_account.model_law_case
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_account_bank_statement_line__law_case_id
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_account_move__law_case_id
+msgid "Legal Case"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#. odoo-python
+#: code:addons/lawyer_case_management_account/models/law_case.py:0
+msgid "Legal fees - %s"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_law_case__fee_paid
+msgid "Paid"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,field_description:lawyer_case_management_account.field_law_case__fee_paid_manual
+msgid "Paid Outside Invoices"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,help:lawyer_case_management_account.field_law_case__fee_paid
+msgid "Paid outside invoices plus the paid part of posted invoices (untaxed)."
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,help:lawyer_case_management_account.field_law_case__fee_paid_manual
+msgid "Payments received without an invoice, e.g. before invoicing was used."
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management_account.view_law_case_list_account
+msgid "Total Invoiced"
+msgstr ""
+
+#. module: lawyer_case_management_account
+#: model:ir.model.fields,help:lawyer_case_management_account.field_law_case__fee_invoiced
+msgid "Untaxed amount of posted customer invoices, minus credit notes."
+msgstr ""

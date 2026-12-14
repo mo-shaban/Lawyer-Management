@@ -19,7 +19,7 @@ self.addEventListener('fetch', (e) => {
 
 
 def _guard(func):
-    """Turn access errors into 403 JSON and unexpected errors into 500 JSON."""
+    """Turn access errors into a 403 JSON response."""
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         try:
@@ -54,6 +54,17 @@ def _hearing_row(h):
     }
 
 
+def _deadline_row(d):
+    return {
+        "id": d.id,
+        "name": d.display_name,
+        "case_id": d.case_id.id,
+        "deadline_date": d.deadline_date.isoformat() if d.deadline_date else None,
+        "days_left": d.days_left,
+        "is_overdue": d.is_overdue,
+    }
+
+
 def _task_row(t):
     return {
         "id": t.id,
@@ -72,7 +83,12 @@ class LawApi(http.Controller):
     @http.route("/law/app", type="http", auth="user")
     def app_shell(self, **kw):
         with open(os.path.join(APP_DIR, "index.html"), encoding="utf-8") as f:
-            html = f.read().replace("__CSRF__", request.csrf_token())
+            html = f.read()
+        lang = request.env.user.lang or "en_US"
+        is_rtl = request.env["res.lang"]._get_data(code=lang).direction == "rtl"
+        html = (html.replace("__CSRF__", request.csrf_token())
+                    .replace("__LANG__", lang.replace("_", "-"))
+                    .replace("__DIR__", "rtl" if is_rtl else "ltr"))
         return request.make_response(html, headers=[
             ("Content-Type", "text/html; charset=utf-8"),
             ("Cache-Control", "no-store"),
@@ -101,7 +117,11 @@ class LawApi(http.Controller):
                 ("hearing_date", ">=", now),
                 ("hearing_date", "<=", now + timedelta(days=7)),
             ]),
-            "overdue_tasks": Task.search_count([("state", "!=", "done"), ("deadline", "<", today)]),
+            "overdue_tasks": Task.search_count([("is_overdue", "=", True)]),
+            "deadlines_week": request.env["law.case.deadline"].search_count([
+                ("state", "=", "open"),
+                ("deadline_date", "<=", today + timedelta(days=7)),
+            ]),
             "open_tasks": Task.search_count([("state", "!=", "done")]),
         })
 
@@ -133,6 +153,7 @@ class LawApi(http.Controller):
             "expense_total": c.expense_total,
             "hearings": [_hearing_row(h) for h in c.hearing_ids],
             "tasks": [_task_row(t) for t in c.task_ids.filtered(lambda t: t.state != "done")],
+            "deadlines": [_deadline_row(d) for d in c.deadline_ids.filtered(lambda d: d.state == "open")],
         })
         return request.make_json_response(row)
 

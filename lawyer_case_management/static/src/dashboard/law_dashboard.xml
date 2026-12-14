@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="lawyer_case_management.LawDashboard">
+        <div class="o_action o_law_dashboard h-100 overflow-auto bg-view">
+            <div class="container-fluid py-3 px-lg-4" t-if="state.data">
+                <div class="d-flex align-items-center mb-3 gap-2 flex-wrap">
+                    <h2 class="mb-0 me-auto">Law Firm Dashboard</h2>
+                    <button class="btn btn-primary" t-on-click="() => this.openAction('lawyer_case_management.action_law_case')">Cases</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.openAction('lawyer_case_management.action_law_hearing')">Hearing Calendar</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.openAction('lawyer_case_management.action_law_case_analysis')">Analysis</button>
+                    <button class="btn btn-link" title="Refresh" t-on-click="() => this.load()"><i class="fa fa-refresh"/></button>
+                </div>
+
+                <div class="o_law_kpis mb-4">
+                    <t t-foreach="kpis" t-as="kpi" t-key="kpi.key">
+                        <button class="o_law_kpi card text-start" t-att-class="{ 'o_law_warn': kpi.warn }" t-on-click="kpi.open">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <i t-attf-class="fa {{ kpi.icon }} fa-2x o_law_kpi_icon"/>
+                                <div>
+                                    <div class="o_law_kpi_value" t-esc="kpi.value"/>
+                                    <div class="text-muted small" t-esc="kpi.label"/>
+                                </div>
+                            </div>
+                        </button>
+                    </t>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold">Fees (excluding draft cases)</div>
+                            <ul class="list-group list-group-flush">
+                                <t t-foreach="finance" t-as="line" t-key="line_index">
+                                    <li class="list-group-item d-flex">
+                                        <span t-esc="line.label"/>
+                                        <strong class="ms-auto" t-att-class="{ 'text-danger': line.warn, 'text-success': line.good }"
+                                                t-esc="money(line.value)"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold">Cases by Status</div>
+                            <div class="card-body">
+                                <t t-foreach="state.data.states" t-as="st" t-key="st.key">
+                                    <div class="o_law_bar_row" t-on-click="() => this.openState(st)">
+                                        <span class="o_law_bar_label" t-esc="st.label"/>
+                                        <div class="o_law_bar_track">
+                                            <div t-attf-class="o_law_bar o_law_bar_{{ st.key }}"
+                                                 t-attf-style="width: {{ st.count * 100 / maxStateCount }}%"/>
+                                        </div>
+                                        <span class="o_law_bar_count" t-esc="st.count"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold">Upcoming Hearings</div>
+                            <div t-if="!state.data.hearings.length" class="card-body text-muted">No upcoming hearings.</div>
+                            <ul t-else="" class="list-group list-group-flush">
+                                <t t-foreach="state.data.hearings" t-as="h" t-key="h.id">
+                                    <li class="list-group-item list-group-item-action o_law_clickable" t-on-click="() => this.openRecord('law.hearing', h.id)">
+                                        <div class="fw-bold" t-esc="fmtDateTime(h.date)"/>
+                                        <div class="small"><t t-esc="h.case"/><t t-if="h.court"> · <t t-esc="h.court"/></t></div>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold">Open Deadlines</div>
+                            <div t-if="!state.data.deadlines.length" class="card-body text-muted">No open deadlines.</div>
+                            <ul t-else="" class="list-group list-group-flush">
+                                <t t-foreach="state.data.deadlines" t-as="d" t-key="d.id">
+                                    <li class="list-group-item d-flex align-items-center">
+                                        <div>
+                                            <div class="fw-bold" t-att-class="{ 'text-danger': d.overdue }" t-esc="fmtDate(d.date)"/>
+                                            <div class="small"><t t-esc="d.name"/> · <t t-esc="d.case"/></div>
+                                        </div>
+                                        <span t-if="d.overdue" class="badge text-bg-danger ms-auto">Overdue</span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

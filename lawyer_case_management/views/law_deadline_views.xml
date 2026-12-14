@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_law_case_deadline_list" model="ir.ui.view">
+        <field name="name">law.case.deadline.list</field>
+        <field name="model">law.case.deadline</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-danger="is_overdue"
+                  decoration-warning="state == 'open' and days_left &lt;= 3"
+                  decoration-muted="state != 'open'">
+                <field name="case_id"/>
+                <field name="type_id"/>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="deadline_date"/>
+                <field name="days_left" invisible="state != 'open'"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <button name="action_done" type="object" icon="fa-check" title="Mark as done"
+                        invisible="state != 'open'"/>
+                <button name="action_reopen" type="object" icon="fa-undo" title="Reopen"
+                        invisible="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_law_case_deadline_calendar" model="ir.ui.view">
+        <field name="name">law.case.deadline.calendar</field>
+        <field name="model">law.case.deadline</field>
+        <field name="arch" type="xml">
+            <calendar string="Deadlines" date_start="deadline_date" color="type_id"
+                      mode="month" quick_create="0" event_open_popup="1">
+                <field name="case_id"/>
+                <field name="user_id" filters="1"/>
+                <field name="type_id" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_law_case_deadline_search" model="ir.ui.view">
+        <field name="name">law.case.deadline.search</field>
+        <field name="model">law.case.deadline</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="case_id"/>
+                <field name="type_id"/>
+                <field name="user_id"/>
+                <filter string="My Deadlines" name="mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Overdue" name="overdue" domain="[('is_overdue', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Type" name="group_type" context="{'group_by': 'type_id'}"/>
+                    <filter string="Responsible" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_law_case_deadline" model="ir.actions.act_window">
+        <field name="name">Deadlines</field>
+        <field name="res_model">law.case.deadline</field>
+        <field name="view_mode">list,calendar</field>
+        <field name="search_view_id" ref="view_law_case_deadline_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open deadlines</p>
+            <p>Add appeal, cassation and other legal deadlines from the Deadlines tab of a case.</p>
+        </field>
+    </record>
+
+    <record id="view_law_deadline_type_list" model="ir.ui.view">
+        <field name="name">law.deadline.type.list</field>
+        <field name="model">law.deadline.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="default_days"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_law_deadline_type" model="ir.actions.act_window">
+        <field name="name">Deadline Types</field>
+        <field name="res_model">law.deadline.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p>The default periods are only a starting point: check them against the law of your country.</p>
+        </field>
+    </record>
+</odoo>

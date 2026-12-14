@@ -1,23 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="action_law_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">law_dashboard</field>
+    </record>
+
     <menuitem id="menu_law_root" name="Law Firm" sequence="50"
-              web_icon="lawyer_case_management,static/description/icon.png"/>
+              web_icon="lawyer_case_management,static/description/icon.png"
+              groups="group_law_lawyer"/>
 
-    <menuitem id="menu_law_cases" name="Cases" parent="menu_law_root"
+    <menuitem id="menu_law_dashboard" name="Dashboard" parent="menu_law_root"
+              action="action_law_dashboard" sequence="5"/>
+
+    <menuitem id="menu_law_cases_top" name="Cases" parent="menu_law_root" sequence="10"/>
+    <menuitem id="menu_law_cases" name="Cases" parent="menu_law_cases_top"
               action="action_law_case" sequence="10"/>
+    <menuitem id="menu_law_power_attorney" name="Powers of Attorney" parent="menu_law_cases_top"
+              action="action_law_power_attorney" sequence="20"/>
+    <menuitem id="menu_law_requests" name="Consultation Requests" parent="menu_law_cases_top"
+              action="action_law_consultation" sequence="30" groups="group_law_manager"/>
 
-    <menuitem id="menu_law_hearings" name="Hearings" parent="menu_law_root"
-              action="action_law_hearing" sequence="20"/>
-
-    <menuitem id="menu_law_tasks" name="Tasks" parent="menu_law_root"
+    <menuitem id="menu_law_planning" name="Planning" parent="menu_law_root" sequence="20"/>
+    <menuitem id="menu_law_hearings" name="Hearings" parent="menu_law_planning"
+              action="action_law_hearing" sequence="10"/>
+    <menuitem id="menu_law_deadlines" name="Deadlines" parent="menu_law_planning"
+              action="action_law_case_deadline" sequence="20"/>
+    <menuitem id="menu_law_tasks" name="Tasks" parent="menu_law_planning"
               action="action_law_task" sequence="30"/>
 
-    <menuitem id="menu_law_requests" name="Consultation Requests" parent="menu_law_root"
-              action="action_law_consultation" sequence="40" groups="group_law_manager"/>
+    <menuitem id="menu_law_reporting" name="Reporting" parent="menu_law_root" sequence="80"/>
+    <menuitem id="menu_law_case_analysis" name="Case Analysis" parent="menu_law_reporting"
+              action="action_law_case_analysis" sequence="10"/>
+    <menuitem id="menu_law_expense_analysis" name="Expense Analysis" parent="menu_law_reporting"
+              action="action_law_case_expense_analysis" sequence="20"/>
 
     <menuitem id="menu_law_config" name="Configuration" parent="menu_law_root"
               sequence="90" groups="group_law_manager"/>
-
     <menuitem id="menu_law_courts" name="Courts" parent="menu_law_config"
               action="action_law_court" sequence="10"/>
+    <menuitem id="menu_law_deadline_types" name="Deadline Types" parent="menu_law_config"
+              action="action_law_deadline_type" sequence="20"/>
 </odoo>

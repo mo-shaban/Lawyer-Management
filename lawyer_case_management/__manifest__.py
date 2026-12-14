@@ -1,10 +1,12 @@
 {
     "name": "Lawyer Case Management",
-    "summary": "Law firm management: cases, hearings, tasks, expenses, portal, website, reports and mobile app (PWA)",
-    "description": "Case management for law firms: cases, hearings with reminders, documents, and fees tracking. Arabic translation included.",
-    "version": "18.0.5.0.0",
+    "summary": "Law firm management: cases, hearings, legal deadlines, powers of attorney, "
+               "tasks, fees, client portal, dashboard and mobile app",
+    "description": "Case management for law firms, in English and Arabic.",
+    "version": "18.0.6.0.0",
     "category": "Services/Legal",
-    "author": "Your Name",
+    "author": "Mohamed Shaban",
+    "website": "https://github.com/mo-shaban/Lawyer-Management",
     "license": "LGPL-3",
     "depends": ["base", "mail", "contacts", "portal", "website"],
     "data": [
@@ -12,24 +14,38 @@
         "security/ir.model.access.csv",
         "data/sequence.xml",
         "data/cron.xml",
+        "data/deadline_type_data.xml",
+        "data/mail_template.xml",
         "views/law_case_views.xml",
         "views/law_hearing_views.xml",
         "views/law_court_views.xml",
         "views/law_task_views.xml",
+        "views/law_deadline_views.xml",
+        "views/law_power_attorney_views.xml",
+        "views/law_expense_views.xml",
         "views/law_consultation_views.xml",
         "report/case_report.xml",
         "views/website_templates.xml",
-        "views/homepage.xml",
         "views/portal_templates.xml",
         "views/menus.xml",
     ],
+    "demo": [
+        "demo/demo.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "lawyer_case_management/static/src/dashboard/*",
+        ],
+        "web.assets_tests": [
+            "lawyer_case_management/static/tests/tours/*.js",
+        ],
+    },
     "images": [
         "static/description/banner.png",
-        "static/description/screenshot_cases.png",
+        "static/description/screenshot_dashboard.png",
         "static/description/screenshot_case_form.png",
         "static/description/screenshot_hearings.png",
     ],
     "installable": True,
     "application": True,
-    "auto_install": False,
 }

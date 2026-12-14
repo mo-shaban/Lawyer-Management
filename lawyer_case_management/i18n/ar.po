@@ -1,441 +1,280 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* lawyer_case_management
+# 	* lawyer_case_management
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 00:00+0000\n"
-"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"POT-Creation-Date: 2026-12-14 14:10+0000\n"
+"PO-Revision-Date: 2026-12-14 14:10+0000\n"
 "Last-Translator: \n"
-"Language-Team: Arabic\n"
+"Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: lawyer_case_management
-#: model:ir.module.category,name:lawyer_case_management.module_category_law
-msgid "Lawyer Case Management"
-msgstr "إدارة قضايا المحاماة"
+#: model:ir.actions.report,print_report_name:lawyer_case_management.action_report_case_summary
+msgid "'Case - %s' % object.name"
+msgstr "'قضية - %s' % object.name"
 
 #. module: lawyer_case_management
-#: model:res.groups,name:lawyer_case_management.group_law_lawyer
-msgid "Lawyer"
-msgstr "محامٍ"
+#: model:mail.template,body_html:lawyer_case_management.mail_template_hearing_postponed
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.client_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        The hearing of your case <strong t-out=\"object.case_id.display_name or ''\"/>\n"
+"        <t t-if=\"object.previous_hearing_id\">\n"
+"            scheduled on <t t-out=\"format_datetime(object.previous_hearing_id.hearing_date, tz=object.client_id.tz, dt_format='medium')\"/>\n"
+"        </t>\n"
+"        has been postponed.\n"
+"    </p>\n"
+"    <p>\n"
+"        Next hearing: <strong t-out=\"format_datetime(object.hearing_date, tz=object.client_id.tz, dt_format='medium')\"/>\n"
+"        <t t-if=\"object.court_id\">, <t t-out=\"object.court_id.name\"/></t>\n"
+"    </p>\n"
+"    <p t-if=\"object.previous_hearing_id.postpone_reason\">\n"
+"        Reason: <t t-out=\"object.previous_hearing_id.postpone_reason\"/>\n"
+"    </p>\n"
+"    <p>Best regards,<br/><t t-out=\"object.lawyer_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div dir=\"rtl\">\n"
+"    <p>السيد/السيدة <t t-out=\"object.client_id.name or ''\"/>،</p>\n"
+"    <p>\n"
+"        نحيطكم علمًا بأن جلسة قضيتكم <strong t-out=\"object.case_id.display_name or ''\"/>\n"
+"        <t t-if=\"object.previous_hearing_id\">\n"
+"            المحددة في <t t-out=\"format_datetime(object.previous_hearing_id.hearing_date, tz=object.client_id.tz, dt_format='medium')\"/>\n"
+"        </t>\n"
+"        قد تأجلت.\n"
+"    </p>\n"
+"    <p>\n"
+"        الجلسة القادمة: <strong t-out=\"format_datetime(object.hearing_date, tz=object.client_id.tz, dt_format='medium')\"/>\n"
+"        <t t-if=\"object.court_id\">، <t t-out=\"object.court_id.name\"/></t>\n"
+"    </p>\n"
+"    <p t-if=\"object.previous_hearing_id.postpone_reason\">\n"
+"        السبب: <t t-out=\"object.previous_hearing_id.postpone_reason\"/>\n"
+"    </p>\n"
+"    <p>مع خالص التحية،<br/><t t-out=\"object.lawyer_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
 
 #. module: lawyer_case_management
-#: model:res.groups,name:lawyer_case_management.group_law_manager
-msgid "Manager"
-msgstr "مدير"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-balance-scale text-primary\" style=\"font-size: 9rem;\" role=\"img\" aria-label=\"Justice\"/>"
+msgstr "<i class=\"fa fa-balance-scale text-primary\" style=\"font-size: 9rem;\" role=\"img\" aria-label=\"العدالة\"/>"
 
 #. module: lawyer_case_management
-#: model:ir.rule,name:lawyer_case_management.law_case_rule_lawyer
-msgid "Lawyers see only their own cases"
-msgstr "المحامي يرى قضاياه فقط"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-briefcase me-2 text-primary\"/>Labor"
+msgstr "<i class=\"fa fa-briefcase me-2 text-primary\"/>عمالي"
 
 #. module: lawyer_case_management
-#: model:ir.rule,name:lawyer_case_management.law_case_rule_manager
-msgid "Managers see all cases"
-msgstr "المدير يرى كل القضايا"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-building-o me-2 text-primary\"/>Commercial"
+msgstr "<i class=\"fa fa-building-o me-2 text-primary\"/>تجاري"
 
 #. module: lawyer_case_management
-#: model:ir.rule,name:lawyer_case_management.law_hearing_rule_lawyer
-msgid "Lawyers see hearings of their own cases"
-msgstr "المحامي يرى جلسات قضاياه فقط"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
+msgid "<i class=\"fa fa-check-circle fa-4x text-success mb-3\" role=\"img\" aria-label=\"Sent\"/>"
+msgstr "<i class=\"fa fa-check-circle fa-4x text-success mb-3\" role=\"img\" aria-label=\"تم الإرسال\"/>"
 
 #. module: lawyer_case_management
-#: model:ir.rule,name:lawyer_case_management.law_hearing_rule_manager
-msgid "Managers see all hearings"
-msgstr "المدير يرى كل الجلسات"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-file-text-o me-2 text-primary\"/>Civil"
+msgstr "<i class=\"fa fa-file-text-o me-2 text-primary\"/>مدني"
 
 #. module: lawyer_case_management
-#: model:ir.sequence,name:lawyer_case_management.seq_law_case
-msgid "Legal Case"
-msgstr "قضية قانونية"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_kanban
+msgid "<i class=\"fa fa-gavel me-1\" title=\"Next hearing\"/>"
+msgstr "<i class=\"fa fa-gavel me-1\" title=\"الجلسة القادمة\"/>"
 
 #. module: lawyer_case_management
-#: model:ir.cron,name:lawyer_case_management.ir_cron_law_hearing_reminders
-msgid "Lawyer: Hearing Reminders"
-msgstr "المحامي: تذكيرات الجلسات"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-shield me-2 text-primary\"/>Criminal"
+msgstr "<i class=\"fa fa-shield me-2 text-primary\"/>جنائي"
 
 #. module: lawyer_case_management
-#: model:ir.model,name:lawyer_case_management.model_law_court
-msgid "Court"
-msgstr "محكمة"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-university me-2 text-primary\"/>Administrative"
+msgstr "<i class=\"fa fa-university me-2 text-primary\"/>إداري"
 
 #. module: lawyer_case_management
-#: model:ir.model,name:lawyer_case_management.model_law_hearing
-msgid "Court Hearing"
-msgstr "جلسة محكمة"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "<i class=\"fa fa-users me-2 text-primary\"/>Family"
+msgstr "<i class=\"fa fa-users me-2 text-primary\"/>أحوال شخصية"
 
 #. module: lawyer_case_management
-#: model:ir.model,name:lawyer_case_management.model_law_case_document
-msgid "Case Document"
-msgstr "مستند القضية"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Court:</strong>"
+msgstr "<strong>المحكمة:</strong>"
 
 #. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
-msgid "Total Due"
-msgstr "إجمالي المتبقي"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Due:</strong>"
+msgstr "<strong>المتبقي:</strong>"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__name
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__name
-msgid "Name"
-msgstr "الاسم"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Lawyer:</strong>"
+msgstr "<strong>المحامي:</strong>"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__city
-msgid "City"
-msgstr "المدينة"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Paid:</strong>"
+msgstr "<strong>المدفوع:</strong>"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__court_type
-msgid "Court Type"
-msgstr "نوع المحكمة"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Status:</strong>"
+msgstr "<strong>الحالة:</strong>"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__active
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__active
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "<strong>Total fees:</strong>"
+msgstr "<strong>إجمالي الأتعاب:</strong>"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "A lawyer studies your case and contacts you"
+msgstr "يدرس أحد محامينا قضيتك ويتواصل معك"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_needaction model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_needaction model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_needaction model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__active model:ir.model.fields,field_description:lawyer_case_management.field_law_court__active model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__active model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__active
 msgid "Active"
 msgstr "نشط"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__first_instance
-msgid "First Instance"
-msgstr "محكمة أولى درجة"
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Active Cases"
+msgstr "القضايا النشطة"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__appeal
-msgid "Appeal"
-msgstr "استئناف"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__cassation
-msgid "Cassation"
-msgstr "نقض"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_exception_decoration model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_exception_decoration model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__commercial
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__commercial
-msgid "Commercial"
-msgstr "تجاري"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_state model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_state model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__family
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__family
-msgid "Family"
-msgstr "أحوال شخصية"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_type_icon model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_type_icon model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__labor
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__labor
-msgid "Labor"
-msgstr "عمالية"
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_case_deadline
+msgid "Add appeal, cassation and other legal deadlines from the Deadlines tab of a case."
+msgstr "أضف مواعيد الاستئناف والنقض وغيرها من تبويب المواعيد القانونية في القضية."
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__other
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__other
-msgid "Other"
-msgstr "أخرى"
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_hearing
+msgid "Add hearings from a case; they appear here and in the calendar."
+msgstr "أضف الجلسات من القضية، وستظهر هنا وفي التقويم."
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__name
-msgid "Case Number"
-msgstr "رقم القضية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__title
-msgid "Title"
-msgstr "عنوان القضية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__client_id
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__client_id
-msgid "Client"
-msgstr "العميل"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__opposing_party
-msgid "Opposing Party"
-msgstr "الطرف الآخر"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__case_type
-msgid "Case Type"
-msgstr "نوع القضية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__lawyer_id
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__lawyer_id
-msgid "Responsible Lawyer"
-msgstr "المحامي المسؤول"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__filing_date
-msgid "Filing Date"
-msgstr "تاريخ رفع الدعوى"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__state
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__state
-msgid "Status"
-msgstr "الحالة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__draft
-msgid "Draft"
-msgstr "مسودة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__open
-msgid "Open"
-msgstr "مفتوحة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__pending
-msgid "Pending Judgment"
-msgstr "بانتظار الحكم"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__won
-msgid "Won"
-msgstr "مكسوبة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__lost
-msgid "Lost"
-msgstr "خاسرة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__closed
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__closed
-msgid "Closed"
-msgstr "مغلقة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__civil
-msgid "Civil"
-msgstr "مدنية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__criminal
-msgid "Criminal"
-msgstr "جنائية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__administrative
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__administrative model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__administrative
 msgid "Administrative"
 msgstr "إدارية"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__description
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Description"
-msgstr "الوصف"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__amount
+msgid "Amount"
+msgstr "المبلغ"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__hearing_ids
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Hearings"
-msgstr "الجلسات"
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Analysis"
+msgstr "التحليل"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__document_ids
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Documents"
-msgstr "المستندات"
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__appeal model:law.deadline.type,name:lawyer_case_management.deadline_type_appeal
+msgid "Appeal"
+msgstr "استئناف"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__hearing_count
-msgid "Hearing Count"
-msgstr "عدد الجلسات"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Archived"
+msgstr "مؤرشف"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__currency_id
-msgid "Currency"
-msgstr "العملة"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_task__user_id model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Assigned To"
+msgstr "مسند إلى"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_total
-msgid "Total Fees"
-msgstr "إجمالي الأتعاب"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_paid
-msgid "Paid"
-msgstr "المدفوع"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_due
-msgid "Due"
-msgstr "المتبقي"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__case_id
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__case_id
-msgid "Case"
-msgstr "القضية"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__hearing_date
-msgid "Date and Time"
-msgstr "التاريخ والوقت"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__scheduled
-msgid "Scheduled"
-msgstr "مجدولة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__done
-msgid "Done"
-msgstr "تمت"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__postponed
-msgid "Postponed"
-msgstr "مؤجلة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__cancelled
-msgid "Cancelled"
-msgstr "ملغاة"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__outcome
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
-msgid "Outcome / Decision"
-msgstr "النتيجة / القرار"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__notes
-msgid "Notes"
-msgstr "ملاحظات"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__reminder_sent
-msgid "Reminder Sent"
-msgstr "تم إرسال التذكير"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__name
-msgid "Document Name"
-msgstr "اسم المستند"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__document_type
-msgid "Document Type"
-msgstr "نوع المستند"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__document_date
-msgid "Document Date"
-msgstr "تاريخ المستند"
-
-#. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__attachment
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__attachment model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__attachment
 msgid "Attachment"
 msgstr "المرفق"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__attachment_name
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_attachment_count model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_attachment_count model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_attachment_count model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__attachment_name model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__attachment_name
 msgid "Attachment Name"
 msgstr "اسم المرفق"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__contract
-msgid "Contract"
-msgstr "عقد"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__lawyer_ids
+msgid "Authorized Lawyers"
+msgstr "المحامون الموكَّلون"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__pleading
-msgid "Pleading"
-msgstr "مذكرة دفاع"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
+msgid "Back"
+msgstr "رجوع"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__evidence
-msgid "Evidence"
-msgstr "دليل"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
+msgid "Back to Scheduled"
+msgstr "إعادة إلى مجدولة"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__judgment
-msgid "Judgment"
-msgstr "حكم"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
+msgid "Cancel Hearing"
+msgstr "إلغاء الجلسة"
 
 #. module: lawyer_case_management
-#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__correspondence
-msgid "Correspondence"
-msgstr "مراسلات"
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_deadline__state__cancelled model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__cancelled
+msgid "Cancelled"
+msgstr "ملغاة"
 
 #. module: lawyer_case_management
-#: code:addons/lawyer_case_management/models/law_case.py:0
-#, python-format
-msgid "Fees cannot be negative."
-msgstr "لا يمكن أن تكون الأتعاب بقيمة سالبة."
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__case_id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__case_id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__case_id model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__case_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__case_id model:ir.model.fields,field_description:lawyer_case_management.field_law_task__case_id model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Case"
+msgstr "القضية"
 
 #. module: lawyer_case_management
-#: code:addons/lawyer_case_management/models/law_case.py:0
-#, python-format
-msgid "Paid amount cannot exceed the total fees."
-msgstr "المبلغ المدفوع لا يمكن أن يتجاوز إجمالي الأتعاب."
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_case_analysis model:ir.ui.menu,name:lawyer_case_management.menu_law_case_analysis model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_graph model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_pivot
+msgid "Case Analysis"
+msgstr "تحليل القضايا"
 
 #. module: lawyer_case_management
-#: code:addons/lawyer_case_management/models/law_hearing.py:0
-#, python-format
-msgid "Court hearing: %s"
-msgstr "جلسة محكمة: %s"
-
-#. module: lawyer_case_management
-#: code:addons/lawyer_case_management/models/law_hearing.py:0
-#, python-format
-msgid "Hearing at %s"
-msgstr "الجلسة في %s"
-
-#. module: lawyer_case_management
-#: model_terms:ir.actions.act_window,name:lawyer_case_management.action_law_case
-#: model_terms:ir.ui.menu,name:lawyer_case_management.menu_law_cases
-msgid "Cases"
-msgstr "القضايا"
-
-#. module: lawyer_case_management
-#: model_terms:ir.actions.act_window,name:lawyer_case_management.action_law_court
-#: model_terms:ir.ui.menu,name:lawyer_case_management.menu_law_courts
-msgid "Courts"
-msgstr "المحاكم"
-
-#. module: lawyer_case_management
-#: model:ir.ui.menu,name:lawyer_case_management.menu_law_root
-msgid "Law Firm"
-msgstr "مكتب المحاماة"
-
-#. module: lawyer_case_management
-#: model:ir.ui.menu,name:lawyer_case_management.menu_law_config
-msgid "Configuration"
-msgstr "الإعدادات"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Open Case"
-msgstr "فتح القضية"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Close Case"
-msgstr "إغلاق القضية"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Case title..."
-msgstr "عنوان القضية..."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Parties"
-msgstr "الأطراف"
+#: model:ir.model,name:lawyer_case_management.model_law_case_deadline
+msgid "Case Deadline"
+msgstr "موعد قانوني للقضية"
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
@@ -443,254 +282,19 @@ msgid "Case Details"
 msgstr "تفاصيل القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Fees"
-msgstr "الأتعاب"
+#: model:ir.model,name:lawyer_case_management.model_law_case_document
+msgid "Case Document"
+msgstr "مستند القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
-msgid "Mark Done"
-msgstr "تم التنفيذ"
+#: model:ir.model,name:lawyer_case_management.model_law_case_expense
+msgid "Case Expense"
+msgstr "مصروف قضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
-msgid "Postpone"
-msgstr "تأجيل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
-msgid "Cancel"
-msgstr "إلغاء"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
-msgid "My Cases"
-msgstr "قضاياي"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
-msgid "Group By"
-msgstr "تجميع حسب"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
-msgid "Scheduled Only"
-msgstr "المجدولة فقط"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Organize your law firm in one place"
-msgstr "نظّم مكتبك القانوني من مكان واحد"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Cases, hearings, clients, documents and fees in one system. Automatic hearing reminders, and each lawyer sees only their own cases."
-msgstr "القضايا والجلسات والموكلين والمستندات والأتعاب في نظام واحد. تذكيرات تلقائية للجلسات، وكل محامٍ يرى قضاياه فقط."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Request a consultation"
-msgstr "اطلب استشارة"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Log in"
-msgstr "تسجيل الدخول"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Case list"
-msgstr "قائمة القضايا"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Reminder before each hearing"
-msgstr "تذكير قبل كل جلسة"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Roles: lawyer and manager"
-msgstr "صلاحيات: محامٍ ومدير"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Printable report for each case"
-msgstr "تقرير قابل للطباعة لكل قضية"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Access from mobile"
-msgstr "الوصول من الموبايل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Features"
-msgstr "المميزات"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Everything your office needs every day"
-msgstr "كل ما يحتاجه المكتب يوميًا"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Case management"
-msgstr "إدارة القضايا"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Automatic case numbers, client, opposing party, court and responsible lawyer."
-msgstr "أرقام قضايا تلقائية، والموكل والطرف الآخر والمحكمة والمحامي المسؤول."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Hearings and reminders"
-msgstr "الجلسات والتذكيرات"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Schedule hearings, record outcomes, and get automatic reminders 24 hours before."
-msgstr "جدولة الجلسات وتسجيل نتائجها، وتذكير تلقائي قبل 24 ساعة."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Tasks per case with deadlines and automatic alerts for overdue tasks."
-msgstr "مهام لكل قضية بمواعيد نهائية، وتنبيه تلقائي للمهام المتأخرة."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "An organized archive per case with attachments and categories."
-msgstr "أرشيف منظم لكل قضية مع المرفقات والتصنيفات."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Fees and expenses"
-msgstr "الأتعاب والمصروفات"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Paid amount, balance due and expenses, with automatic profit per case."
-msgstr "المبلغ المدفوع والمتبقي والمصروفات، مع حساب الربح لكل قضية تلقائيًا."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Client portal"
-msgstr "بوابة الموكل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Clients follow their cases, hearings and fees from their account on the website."
-msgstr "الموكل يتابع قضاياه وجلساته وأتعابه من حسابه على الموقع."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "How it works"
-msgstr "كيف يعمل النظام؟"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Add courts and lawyers"
-msgstr "أضف المحاكم والمحامين"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Register the case and client"
-msgstr "سجّل القضية والموكل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Track hearings and tasks"
-msgstr "تابع الجلسات والمهام"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Monitor fees and profit"
-msgstr "راقب الأتعاب والأرباح"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Ready to start?"
-msgstr "جاهز تبدأ؟"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Leave your details and we will contact you to arrange a live demo."
-msgstr "اترك بياناتك وسنتواصل معك لترتيب عرض عملي."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Book a free demo"
-msgstr "احجز عرضًا مجانيًا"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_homepage
-msgid "Tasks"
-msgstr "المهام"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Leave your details and our office will contact you soon."
-msgstr "اترك بياناتك وسيتواصل معك المكتب قريبًا."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Full name"
-msgstr "الاسم الكامل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Phone"
-msgstr "الموبايل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Case type"
-msgstr "نوع القضية"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Details"
-msgstr "التفاصيل"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
-msgid "Send"
-msgstr "إرسال"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
-msgid "Thank you"
-msgstr "شكرًا لك"
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
-msgid "We received your request and our team will contact you shortly."
-msgstr "استلمنا طلبك وسيتواصل معك فريقنا قريبًا."
-
-#. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
-msgid "Back to home"
-msgstr "العودة للرئيسية"
-
-#. module: lawyer_case_management
-#: code:addons/lawyer_case_management/controllers/website.py:0
-msgid "Name and phone are required."
-msgstr "الاسم ورقم الموبايل مطلوبان."
-
-#. module: lawyer_case_management
-#: model_terms:ir.actions.act_window,name:lawyer_case_management.action_law_consultation
-msgid "Consultation Requests"
-msgstr "طلبات الاستشارة"
-
-#. module: lawyer_case_management
-#: model_terms:ir.actions.report,name:lawyer_case_management.action_report_case_summary
-msgid "Case Summary"
-msgstr "ملخص القضية"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__name model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases
+msgid "Case Number"
+msgstr "رقم القضية"
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
@@ -698,109 +302,173 @@ msgid "Case Report"
 msgstr "تقرير القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model,name:lawyer_case_management.model_law_consultation_request
-msgid "Consultation Request"
-msgstr "طلب استشارة"
+#: model:ir.actions.report,name:lawyer_case_management.action_report_case_summary
+msgid "Case Summary"
+msgstr "ملخص القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model,name:lawyer_case_management.model_law_task
+#: model:ir.model,name:lawyer_case_management.model_law_task
 msgid "Case Task"
 msgstr "مهمة قضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model,name:lawyer_case_management.model_law_case_expense
-msgid "Case Expense"
-msgstr "مصروف قضية"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__case_type model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__case_type model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Case Type"
+msgstr "نوع القضية"
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Expenses"
-msgstr "المصروفات"
+msgid "Case title..."
+msgstr "عنوان القضية..."
 
 #. module: lawyer_case_management
-#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
-msgid "Profit"
-msgstr "الربح"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Case type"
+msgstr "نوع القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_task__name
-msgid "Task"
-msgstr "المهمة"
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0 model:ir.actions.act_window,name:lawyer_case_management.action_law_case model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__case_ids model:ir.ui.menu,name:lawyer_case_management.menu_law_cases model:ir.ui.menu,name:lawyer_case_management.menu_law_cases_top model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_form
+msgid "Cases"
+msgstr "القضايا"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_task__user_id
-msgid "Assigned To"
-msgstr "مسند إلى"
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Cases by Status"
+msgstr "القضايا حسب الحالة"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_task__deadline
-msgid "Deadline"
-msgstr "الموعد النهائي"
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__cassation model:law.deadline.type,name:lawyer_case_management.deadline_type_cassation
+msgid "Cassation"
+msgstr "نقض"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_task__is_overdue
-msgid "Overdue"
-msgstr "متأخرة"
-
-#. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_task__state__todo
-msgid "To Do"
-msgstr "للتنفيذ"
-
-#. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_task__state__in_progress
-msgid "In Progress"
-msgstr "جارية"
-
-#. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__date
-msgid "Date"
-msgstr "التاريخ"
-
-#. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__category
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__category model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search
 msgid "Category"
 msgstr "التصنيف"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__amount
-msgid "Amount"
-msgstr "المبلغ"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__city
+msgid "City"
+msgstr "المدينة"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__court_fees
-msgid "Court Fees"
-msgstr "رسوم المحكمة"
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__civil model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__civil
+msgid "Civil"
+msgstr "مدنية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__travel
-msgid "Travel"
-msgstr "انتقالات"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__client_id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__client_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__client_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__client_id model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__client_id model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Client"
+msgstr "العميل"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__notary
-msgid "Notary"
-msgstr "توثيق"
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Close Case"
+msgstr "إغلاق القضية"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__name
-msgid "Full Name"
-msgstr "الاسم الكامل"
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__closed model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Closed"
+msgstr "مغلقة"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__new
-msgid "New"
-msgstr "جديد"
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__color
+msgid "Color"
+msgstr "اللون"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__contacted
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__commercial model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__commercial model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__commercial
+msgid "Commercial"
+msgstr "تجاري"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Companies, partnerships, commercial disputes and arbitration."
+msgstr "الشركات والشراكات والمنازعات التجارية والتحكيم."
+
+#. module: lawyer_case_management
+#: model:ir.ui.menu,name:lawyer_case_management.menu_law_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_consultation_request
+msgid "Consultation Request"
+msgstr "طلب استشارة"
+
+#. module: lawyer_case_management
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_consultation model:ir.ui.menu,name:lawyer_case_management.menu_law_requests
+msgid "Consultation Requests"
+msgstr "طلبات الاستشارة"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_consultation_request.py:0
+msgid "Consultation request"
+msgstr "طلب استشارة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__partner_id
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__contacted
 msgid "Contacted"
 msgstr "تم التواصل"
 
 #. module: lawyer_case_management
-#: model_terms:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__converted
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__contract
+msgid "Contract"
+msgstr "عقد"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Contracts, property, compensation and debt recovery."
+msgstr "العقود والملكية والتعويضات وتحصيل الديون."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__converted
 msgid "Converted to Case"
 msgstr "تم تحويله لقضية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__correspondence
+msgid "Correspondence"
+msgstr "مراسلات"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_court model:ir.model.fields,field_description:lawyer_case_management.field_law_case__court_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__court_id model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Court"
+msgstr "محكمة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__court_fees
+msgid "Court Fees"
+msgstr "رسوم المحكمة"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_hearing
+msgid "Court Hearing"
+msgstr "جلسة محكمة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_court__court_type
+msgid "Court Type"
+msgstr "نوع المحكمة"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_hearing.py:0
+msgid "Court hearing: %s"
+msgstr "جلسة محكمة: %s"
+
+#. module: lawyer_case_management
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_court model:ir.ui.menu,name:lawyer_case_management.menu_law_courts
+msgid "Courts"
+msgstr "المحاكم"
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_form
@@ -808,6 +476,1262 @@ msgid "Create Case"
 msgstr "إنشاء قضية"
 
 #. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_court__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_task__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_court__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__create_date model:ir.model.fields,field_description:lawyer_case_management.field_law_task__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__criminal model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__criminal
+msgid "Criminal"
+msgstr "جنائية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__currency_id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: lawyer_case_management
+#: model:ir.actions.client,name:lawyer_case_management.action_law_dashboard model:ir.ui.menu,name:lawyer_case_management.menu_law_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__date model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__hearing_date
+msgid "Date and Time"
+msgstr "التاريخ والوقت"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case_deadline__start_date
+msgid "Date the period starts from, e.g. judgment or notification date."
+msgstr "التاريخ الذي تبدأ منه المدة، مثل تاريخ الحكم أو الإعلان."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__days_left
+msgid "Days Left"
+msgstr "الأيام المتبقية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__deadline_date model:ir.model.fields,field_description:lawyer_case_management.field_law_task__deadline model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: lawyer_case_management
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_deadline_type model:ir.ui.menu,name:lawyer_case_management.menu_law_deadline_types
+msgid "Deadline Types"
+msgstr "أنواع المواعيد القانونية"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_deadline.py:0
+msgid "Deadline: %(name)s (%(case)s)"
+msgstr "موعد قانوني: %(name)s (%(case)s)"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model:ir.actions.act_window,name:lawyer_case_management.action_law_case_deadline model:ir.model.fields,field_description:lawyer_case_management.field_law_case__deadline_ids model:ir.ui.menu,name:lawyer_case_management.menu_law_deadlines model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_calendar model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Deadlines"
+msgstr "المواعيد القانونية"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0
+msgid "Deadlines in 7 Days"
+msgstr "مواعيد قانونية خلال 7 أيام"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Defence at investigation and trial, appeals and complaints."
+msgstr "الدفاع في التحقيق والمحاكمة، والطعون والشكاوى."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__description model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__name model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__name model:ir.model.fields,field_description:lawyer_case_management.field_law_task__description model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_form
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_form
+msgid "Details..."
+msgstr "التفاصيل..."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_postpone_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_court__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__display_name model:ir.model.fields,field_description:lawyer_case_management.field_law_task__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Disputes with government bodies, licences and decisions."
+msgstr "المنازعات مع الجهات الحكومية، والتراخيص والقرارات."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Do you need legal advice?"
+msgstr "هل تحتاج إلى استشارة قانونية؟"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__document_date
+msgid "Document Date"
+msgstr "تاريخ المستند"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__document_type
+msgid "Document Type"
+msgstr "نوع المستند"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__document_ids model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_deadline__state__done model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__done model:ir.model.fields.selection,name:lawyer_case_management.selection__law_task__state__done
+msgid "Done"
+msgstr "تمت"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_due model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Due"
+msgstr "المتبقي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_kanban
+msgid "Due:"
+msgstr "المتبقي:"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__duration
+msgid "Duration"
+msgstr "المدة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__next_hearing_date
+msgid "Earliest hearing of this case that is still scheduled."
+msgstr "أقرب جلسة لهذه القضية ما زالت مجدولة."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__email model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__notify_client
+msgid "Email the client"
+msgstr "إرسال بريد إلى الموكل"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Employment contracts, dismissal and end-of-service claims."
+msgstr "عقود العمل والفصل ومستحقات نهاية الخدمة."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__evidence
+msgid "Evidence"
+msgstr "دليل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_hearing__duration
+msgid "Expected duration, in hours."
+msgstr "المدة المتوقعة بالساعات."
+
+#. module: lawyer_case_management
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_case_expense_analysis model:ir.ui.menu,name:lawyer_case_management.menu_law_expense_analysis model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_graph model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_pivot
+msgid "Expense Analysis"
+msgstr "تحليل المصروفات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__expense_ids
+msgid "Expense Lines"
+msgstr "بنود المصروفات"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__status__expired model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_form
+msgid "Expired"
+msgstr "منتهي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Expired or Revoked"
+msgstr "منتهي أو ملغى"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__status__expiring model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Expiring Soon"
+msgstr "ينتهي قريبًا"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__expiry_reminder_sent
+msgid "Expiry Reminder Sent"
+msgstr "تم إرسال تذكير الانتهاء"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Facts of the case, claims, strategy..."
+msgstr "وقائع القضية والطلبات وخطة الدفاع..."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__family model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__family model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__family
+msgid "Family"
+msgstr "أحوال شخصية"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Fees"
+msgstr "الأتعاب"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Fees (excluding draft cases)"
+msgstr "الأتعاب (بدون القضايا المسودة)"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Fees Due"
+msgstr "أتعاب مستحقة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Fees and Expenses"
+msgstr "الأتعاب والمصروفات"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "Fees cannot be negative."
+msgstr "لا يمكن أن تكون الأتعاب بقيمة سالبة."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__profit
+msgid "Fees paid minus case expenses."
+msgstr "الأتعاب المدفوعة مطروحًا منها مصروفات القضية."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__filing_date model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Filing Date"
+msgstr "تاريخ رفع الدعوى"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__first_instance
+msgid "First Instance"
+msgstr "محكمة أولى درجة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Follow my case"
+msgstr "متابعة قضيتي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_home_cases
+msgid "Follow your cases, hearings, documents and fees"
+msgstr "تابع قضاياك وجلساتك ومستنداتك وأتعابك"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_follower_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_follower_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_follower_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_partner_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_partner_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_partner_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (جهات الاتصال)"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__activity_type_icon model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_type_icon model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثل fa-tasks"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__name
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__attorney_type__general
+msgid "General"
+msgstr "عام"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__has_message model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__has_message model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__has_message model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__hearing_id
+msgid "Hearing"
+msgstr "الجلسة"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Hearing Calendar"
+msgstr "تقويم الجلسات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__hearing_count
+msgid "Hearing Count"
+msgstr "عدد الجلسات"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_hearing.py:0
+msgid "Hearing at %(date)s, %(court)s"
+msgstr "جلسة في %(date)s، %(court)s"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/wizard/law_hearing_postpone.py:0
+msgid "Hearing postponed to %(date)s. Reason: %(reason)s"
+msgstr "تأجلت الجلسة إلى %(date)s. السبب: %(reason)s"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0 model:ir.actions.act_window,name:lawyer_case_management.action_law_hearing model:ir.model.fields,field_description:lawyer_case_management.field_law_case__hearing_ids model:ir.ui.menu,name:lawyer_case_management.menu_law_hearings model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_calendar
+msgid "Hearings"
+msgstr "الجلسات"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0
+msgid "Hearings in 7 Days"
+msgstr "جلسات خلال 7 أيام"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "How we work"
+msgstr "كيف نعمل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__id model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__id model:ir.model.fields,field_description:lawyer_case_management.field_law_court__id model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__id model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__id model:ir.model.fields,field_description:lawyer_case_management.field_law_task__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_exception_icon model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_exception_icon model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__activity_exception_icon model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_exception_icon model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__message_needaction model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__message_needaction model:ir.model.fields,help:lawyer_case_management.field_law_hearing__message_needaction model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__message_has_error model:ir.model.fields,help:lawyer_case_management.field_law_case__message_has_sms_error model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__message_has_error model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__message_has_sms_error model:ir.model.fields,help:lawyer_case_management.field_law_hearing__message_has_error model:ir.model.fields,help:lawyer_case_management.field_law_hearing__message_has_sms_error model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__message_has_error model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_task__state__in_progress
+msgid "In Progress"
+msgstr "جارية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__is_overdue model:ir.model.fields,field_description:lawyer_case_management.field_law_task__is_overdue
+msgid "Is Overdue"
+msgstr "متأخر"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__issue_date
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__judgment
+msgid "Judgment"
+msgstr "حكم"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_power_attorney
+msgid "Keep the number, notary and expiry date of each power of attorney, link it to cases and get reminded before it expires."
+msgstr "سجّل رقم كل توكيل ومكتب التوثيق وتاريخ انتهائه، واربطه بالقضايا، واحصل على تذكير قبل انتهائه."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__labor model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__labor model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__labor
+msgid "Labor"
+msgstr "عمالية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_court__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__write_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_task__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_court__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__write_date model:ir.model.fields,field_description:lawyer_case_management.field_law_task__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: lawyer_case_management
+#: model:ir.ui.menu,name:lawyer_case_management.menu_law_root
+msgid "Law Firm"
+msgstr "مكتب المحاماة"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Law Firm Dashboard"
+msgstr "لوحة معلومات المكتب"
+
+#. module: lawyer_case_management
+#: model:mail.template,name:lawyer_case_management.mail_template_hearing_postponed
+msgid "Law: Hearing Postponed"
+msgstr "المحاماة: تأجيل جلسة"
+
+#. module: lawyer_case_management
+#: model:res.groups,name:lawyer_case_management.group_law_lawyer model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Lawyer"
+msgstr "محامٍ"
+
+#. module: lawyer_case_management
+#: model:ir.module.category,name:lawyer_case_management.module_category_law
+msgid "Lawyer Case Management"
+msgstr "إدارة قضايا المحاماة"
+
+#. module: lawyer_case_management
+#: model:ir.actions.server,name:lawyer_case_management.ir_cron_law_hearing_reminders_ir_actions_server
+msgid "Lawyer: Hearing Reminders"
+msgstr "المحامي: تذكيرات الجلسات"
+
+#. module: lawyer_case_management
+#: model:ir.actions.server,name:lawyer_case_management.ir_cron_law_deadline_reminders_ir_actions_server
+msgid "Lawyer: Legal Deadline Reminders"
+msgstr "المحاماة: تذكير المواعيد القانونية"
+
+#. module: lawyer_case_management
+#: model:ir.actions.server,name:lawyer_case_management.ir_cron_law_overdue_tasks_ir_actions_server
+msgid "Lawyer: Overdue Task Reminders"
+msgstr "المحاماة: تذكير المهام المتأخرة"
+
+#. module: lawyer_case_management
+#: model:ir.actions.server,name:lawyer_case_management.ir_cron_law_poa_expiry_ir_actions_server
+msgid "Lawyer: Power of Attorney Expiry Reminders"
+msgstr "المحاماة: تذكير انتهاء التوكيلات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__expiry_date
+msgid "Leave empty if it does not expire."
+msgstr "اتركه فارغًا إذا كان التوكيل لا ينتهي."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Leave your details and our office will contact you soon."
+msgstr "اترك بياناتك وسيتواصل معك المكتب قريبًا."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Leave your details and our team will contact you."
+msgstr "اترك بياناتك وسيتواصل معك فريقنا."
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_case
+msgid "Legal Case"
+msgstr "قضية قانونية"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_deadline_type
+msgid "Legal Deadline Type"
+msgstr "نوع الموعد القانوني"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Legal advice you can rely on"
+msgstr "استشارة قانونية يمكنك الاعتماد عليها"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__attorney_type__litigation
+msgid "Litigation"
+msgstr "توكيل قضايا"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__lost
+msgid "Lost"
+msgstr "خاسرة"
+
+#. module: lawyer_case_management
+#: model:res.groups,name:lawyer_case_management.group_law_manager
+msgid "Manager"
+msgstr "مدير"
+
+#. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_form
 msgid "Mark Contacted"
 msgstr "تحديد كتم التواصل"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_form
+msgid "Mark Done"
+msgstr "تم التنفيذ"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_list model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Mark as done"
+msgstr "تمييز كمنجز"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Marriage, divorce, custody, alimony and inheritance."
+msgstr "الزواج والطلاق والحضانة والنفقة والمواريث."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_has_error model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_has_error model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_has_error model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__missing_power_attorney
+msgid "Missing Power Attorney"
+msgstr "لا يوجد توكيل"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__my_activity_date_deadline model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__my_activity_date_deadline model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_breadcrumbs_cases model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_home_cases model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "My Cases"
+msgstr "قضاياي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search
+msgid "My Deadlines"
+msgstr "مواعيدي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "My Hearings"
+msgstr "جلساتي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "My Tasks"
+msgstr "مهامي"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__name model:ir.model.fields,field_description:lawyer_case_management.field_law_court__name model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/controllers/website.py:0
+msgid "Name and phone are required."
+msgstr "الاسم ورقم الموبايل مطلوبان."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__state__new
+msgid "New"
+msgstr "جديد"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_date_deadline model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_date_deadline model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_summary model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_summary model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_type_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_type_id model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases
+msgid "Next Hearing"
+msgstr "الجلسة القادمة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__next_hearing_date model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__new_date
+msgid "Next Hearing Date"
+msgstr "موعد الجلسة القادمة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_consultation
+msgid "No consultation requests yet"
+msgstr "لا توجد طلبات استشارة بعد"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "No documents shared yet."
+msgstr "لم تتم مشاركة مستندات بعد."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "No hearings recorded."
+msgstr "لا توجد جلسات مسجلة."
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_hearing
+msgid "No hearings yet"
+msgstr "لا توجد جلسات بعد"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_case_deadline
+msgid "No open deadlines"
+msgstr "لا توجد مواعيد مفتوحة"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "No open deadlines."
+msgstr "لا توجد مواعيد مفتوحة."
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "No upcoming hearings."
+msgstr "لا توجد جلسات قادمة."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Not Cancelled"
+msgstr "غير ملغاة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__notary
+msgid "Notary"
+msgstr "توثيق"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__notary_office
+msgid "Notary Office"
+msgstr "مكتب التوثيق"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__notary_office
+msgid "Notary or authority that issued it."
+msgstr "مكتب التوثيق أو الجهة التي أصدرته."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__notes model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__notes model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_needaction_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_needaction_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_needaction_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_deadline_type__default_days
+msgid "Number of days from the start date (judgment or notification) to the deadline. Check it against the law of your country."
+msgstr "عدد الأيام من تاريخ البدء (الحكم أو الإعلان) حتى الموعد. راجعه وفق قانون بلدك."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_has_error_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_has_error_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_has_error_counter model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__message_needaction_counter model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__message_needaction_counter model:ir.model.fields,help:lawyer_case_management.field_law_hearing__message_needaction_counter model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__message_has_error_counter model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__message_has_error_counter model:ir.model.fields,help:lawyer_case_management.field_law_hearing__message_has_error_counter model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: lawyer_case_management
+#: model:law.deadline.type,name:lawyer_case_management.deadline_type_objection
+msgid "Objection"
+msgstr "معارضة"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/wizard/law_hearing_postpone.py:0
+msgid "Only scheduled hearings can be postponed."
+msgstr "يمكن تأجيل الجلسات المجدولة فقط."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__open model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_deadline__state__open model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Open Case"
+msgstr "فتح القضية"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0 model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Open Deadlines"
+msgstr "المواعيد المفتوحة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__open_task_count
+msgid "Open Task Count"
+msgstr "عدد المهام المفتوحة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Open Tasks"
+msgstr "المهام المفتوحة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__opposing_party model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Opposing Party"
+msgstr "الطرف الآخر"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__other model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__other model:ir.model.fields.selection,name:lawyer_case_management.selection__law_court__court_type__other model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__attorney_type__other model:law.deadline.type,name:lawyer_case_management.deadline_type_other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Our lawyers handle your case from the first consultation to the final judgment, and keep you informed at every hearing."
+msgstr "يتولى محامونا قضيتك من أول استشارة حتى الحكم النهائي، ويطلعونك على ما يحدث في كل جلسة."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__outcome model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
+msgid "Outcome / Decision"
+msgstr "النتيجة / القرار"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0 model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Overdue"
+msgstr "متأخرة"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0
+msgid "Overdue Tasks"
+msgstr "المهام المتأخرة"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_task.py:0
+msgid "Overdue task: %s"
+msgstr "مهمة متأخرة: %s"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_paid model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Paid"
+msgstr "المدفوع"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "Paid amount cannot exceed the total fees."
+msgstr "المبلغ المدفوع لا يمكن أن يتجاوز إجمالي الأتعاب."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__fee_paid
+msgid "Paid outside invoices plus the paid part of posted invoices (untaxed)."
+msgstr "المدفوع خارج الفواتير مضافًا إليه الجزء المدفوع من الفواتير المرحّلة (بدون الضريبة)."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Parties"
+msgstr "الأطراف"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__pending model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
+msgid "Pending Judgment"
+msgstr "بانتظار الحكم"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__default_days
+msgid "Period (days)"
+msgstr "المدة (أيام)"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__phone model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Phone"
+msgstr "الموبايل"
+
+#. module: lawyer_case_management
+#: model:ir.ui.menu,name:lawyer_case_management.menu_law_planning
+msgid "Planning"
+msgstr "التخطيط"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__pleading
+msgid "Pleading"
+msgstr "مذكرة دفاع"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_postpone_wizard_form
+msgid "Postpone"
+msgstr "تأجيل"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_hearing.py:0 model:ir.model,name:lawyer_case_management.model_law_hearing_postpone_wizard model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_postpone_wizard_form
+msgid "Postpone Hearing"
+msgstr "تأجيل الجلسة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__postponed model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Postponed"
+msgstr "مؤجلة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__previous_hearing_id
+msgid "Postponed From"
+msgstr "مؤجلة من"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__next_hearing_id
+msgid "Postponed To"
+msgstr "مؤجلة إلى"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
+msgid "Postponement"
+msgstr "التأجيل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__postpone_reason
+msgid "Postponement Reason"
+msgstr "سبب التأجيل"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_law_power_attorney
+msgid "Power of Attorney"
+msgstr "التوكيل"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_power_attorney.py:0
+msgid "Power of attorney %s expires soon"
+msgstr "التوكيل %s ينتهي قريبًا"
+
+#. module: lawyer_case_management
+#: model:ir.actions.act_window,name:lawyer_case_management.action_law_power_attorney model:ir.model.fields,field_description:lawyer_case_management.field_law_case__power_attorney_ids model:ir.ui.menu,name:lawyer_case_management.menu_law_power_attorney model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Powers of Attorney"
+msgstr "التوكيلات"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0
+msgid "Powers of Attorney to Renew"
+msgstr "توكيلات تحتاج إلى تجديد"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "Practice areas"
+msgstr "مجالات العمل"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model:ir.model.fields,field_description:lawyer_case_management.field_law_case__profit model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Profit"
+msgstr "الربح"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_list
+msgid "Received"
+msgstr "تاريخ الاستلام"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_power_attorney
+msgid "Register a power of attorney"
+msgstr "سجّل توكيلًا"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_case
+msgid "Register your first case"
+msgstr "سجّل أول قضية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_task__reminded
+msgid "Reminded"
+msgstr "تم التذكير"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__reminder_sent model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__reminder_sent
+msgid "Reminder Sent"
+msgstr "تم إرسال التذكير"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_list model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: lawyer_case_management
+#: model:ir.ui.menu,name:lawyer_case_management.menu_law_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Request a consultation"
+msgstr "اطلب استشارة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_consultation
+msgid "Requests sent from the website form at /law-firm/request appear here."
+msgstr "تظهر هنا الطلبات المرسلة من نموذج الموقع ‎/law-firm/request."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__user_id model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__lawyer_id model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__lawyer_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__lawyer_id model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Responsible Lawyer"
+msgstr "المحامي المسؤول"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__activity_user_id model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__activity_user_id model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__revoked model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__status__revoked model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_form
+msgid "Revoked"
+msgstr "ملغى"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_has_sms_error model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_has_sms_error model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_has_sms_error model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_hearing__state__scheduled model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search
+msgid "Scheduled"
+msgstr "مجدولة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_form
+msgid "Send"
+msgstr "إرسال"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__share_with_client
+msgid "Share With Client"
+msgstr "مشاركة مع الموكل"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case_document__share_with_client
+msgid "Show this document to the client in their portal and let them download it."
+msgstr "اعرض هذا المستند للموكل في بوابته واسمح له بتنزيله."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__attorney_type__special
+msgid "Special"
+msgstr "توكيل خاص"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_form
+msgid "Start"
+msgstr "بدء"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__start_date
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__state model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__state model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__state model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__state model:ir.model.fields,field_description:lawyer_case_management.field_law_task__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__status model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_case_detail model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__activity_state model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_state model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: lawyer_case_management
+#: model:law.deadline.type,name:lawyer_case_management.deadline_type_memo
+msgid "Submit Memorandum"
+msgstr "تقديم مذكرة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_task__name
+msgid "Task"
+msgstr "المهمة"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0 model:ir.actions.act_window,name:lawyer_case_management.action_law_task model:ir.model.fields,field_description:lawyer_case_management.field_law_case__task_ids model:ir.ui.menu,name:lawyer_case_management.menu_law_tasks model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
+msgid "Thank you"
+msgstr "شكرًا لك"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__missing_power_attorney
+msgid "The case is active but has no valid power of attorney."
+msgstr "القضية نشطة لكن ليس لها توكيل ساري."
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_deadline_type
+msgid "The default periods are only a starting point: check them against the law of your country."
+msgstr "المدد الافتراضية مجرد نقطة بداية: راجعها وفق قانون بلدك."
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_power_attorney.py:0
+msgid "The expiry date cannot be before the issue date."
+msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ الإصدار."
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/wizard/law_hearing_postpone.py:0
+msgid "The next hearing must be after the postponed one."
+msgstr "يجب أن تكون الجلسة القادمة بعد الجلسة المؤجلة."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "This case has no valid power of attorney."
+msgstr "هذه القضية ليس لها توكيل ساري."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__title model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases
+msgid "Title"
+msgstr "عنوان القضية"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_task__state__todo
+msgid "To Do"
+msgstr "للتنفيذ"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_expense_list model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
+msgid "Total Due"
+msgstr "إجمالي المتبقي"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__expense_total model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document
+msgid "Total Expenses"
+msgstr "إجمالي المصروفات"
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.js:0 model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_total model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
+msgid "Total Fees"
+msgstr "إجمالي الأتعاب"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
+msgid "Total Profit"
+msgstr "إجمالي الربح"
+
+#. module: lawyer_case_management
+#: model_terms:ir.actions.act_window,help:lawyer_case_management.action_law_case
+msgid "Track the client, court, hearings, deadlines, documents and fees of every case."
+msgstr "تابع الموكل والمحكمة والجلسات والمواعيد والمستندات والأتعاب لكل قضية."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_expense__category__travel
+msgid "Travel"
+msgstr "انتقالات"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__type_id model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__attorney_type model_terms:ir.ui.view,arch_db:lawyer_case_management.report_case_summary_document model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_deadline_search model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__activity_exception_decoration model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_exception_decoration model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: lawyer_case_management
+#. odoo-javascript
+#: code:addons/lawyer_case_management/static/src/dashboard/law_dashboard.xml:0
+msgid "Upcoming Hearings"
+msgstr "الجلسات القادمة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__status__valid model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_search
+msgid "Valid"
+msgstr "ساري"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_request_thanks
+msgid "We received your request and our team will contact you shortly."
+msgstr "استلمنا طلبك وسيتواصل معك فريقنا قريبًا."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "We represent individuals and companies before every level of court."
+msgstr "نمثل الأفراد والشركات أمام جميع درجات التقاضي."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "We represent you at every hearing"
+msgstr "نمثلك في كل جلسة"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__website_message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__website_message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__website_message_ids model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__website_message_ids model:ir.model.fields,help:lawyer_case_management.field_law_consultation_request__website_message_ids model:ir.model.fields,help:lawyer_case_management.field_law_hearing__website_message_ids model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_form
+msgid "What did the court decide?"
+msgstr "بماذا قررت المحكمة؟"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__won
+msgid "Won"
+msgstr "مكسوبة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "You follow hearings, documents and fees online"
+msgstr "تتابع الجلسات والمستندات والأتعاب عبر الإنترنت"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.portal_my_cases
+msgid "You have no cases yet."
+msgstr "لا توجد لديك قضايا بعد."
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
+msgid "You send a consultation request"
+msgstr "ترسل طلب استشارة"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_power_attorney_form
+msgid "e.g. 1234 / B / 2026"
+msgstr "مثال: 1234 / ب / 2026"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_hearing_postpone_wizard_form
+msgid "e.g. Court adjourned for the defendant's memorandum"
+msgstr "مثال: أجّلت المحكمة لتقديم مذكرة المدعى عليه"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_task_form
+msgid "e.g. Prepare the defence memorandum"
+msgstr "مثال: إعداد مذكرة الدفاع"
+
+#. module: lawyer_case_management
+#: model:mail.template,subject:lawyer_case_management.mail_template_hearing_postponed
+msgid "{{ object.case_id.name }}: hearing postponed"
+msgstr "{{ object.case_id.name }}: تأجيل الجلسة"

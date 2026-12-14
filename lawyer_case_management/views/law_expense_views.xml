@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_law_case_expense_list" model="ir.ui.view">
+        <field name="name">law.case.expense.list</field>
+        <field name="model">law.case.expense</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="case_id"/>
+                <field name="client_id" optional="show"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="lawyer_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_law_case_expense_search" model="ir.ui.view">
+        <field name="name">law.case.expense.search</field>
+        <field name="model">law.case.expense</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="client_id"/>
+                <filter string="Date" name="date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                    <filter string="Case" name="group_case" context="{'group_by': 'case_id'}"/>
+                    <filter string="Lawyer" name="group_lawyer" context="{'group_by': 'lawyer_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_law_case_expense_pivot" model="ir.ui.view">
+        <field name="name">law.case.expense.pivot</field>
+        <field name="model">law.case.expense</field>
+        <field name="arch" type="xml">
+            <pivot string="Expense Analysis" sample="1">
+                <field name="category" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_law_case_expense_graph" model="ir.ui.view">
+        <field name="name">law.case.expense.graph</field>
+        <field name="model">law.case.expense</field>
+        <field name="arch" type="xml">
+            <graph string="Expense Analysis" type="bar" sample="1">
+                <field name="date" interval="month"/>
+                <field name="category"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_law_case_expense_analysis" model="ir.actions.act_window">
+        <field name="name">Expense Analysis</field>
+        <field name="res_model">law.case.expense</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="view_law_case_expense_search"/>
+    </record>
+</odoo>

@@ -34,3 +34,6 @@ body{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:var(--bg);col
 .tabbar a{text-align:center;padding:8px 0;text-decoration:none;color:var(--muted);font-size:1.2rem;display:flex;flex-direction:column;gap:2px}
 .tabbar a span{font-size:.72rem}
 .tabbar a.active{color:var(--primary);font-weight:700}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lang-toggle{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;padding:4px 10px;font-family:inherit;font-size:.85rem;cursor:pointer}
+.badge.soon{background:#fff3cd;color:#7a5b00}

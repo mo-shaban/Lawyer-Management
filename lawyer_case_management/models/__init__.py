@@ -5,3 +5,5 @@ from . import law_case_document
 from . import law_case_expense
 from . import law_task
 from . import law_consultation_request
+from . import law_power_attorney
+from . import law_deadline

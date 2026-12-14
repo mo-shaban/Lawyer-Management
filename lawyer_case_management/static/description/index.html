@@ -1,44 +1,127 @@
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan">إدارة قضايا المحاماة / Lawyer Case Management</h2>
-    <h3 class="oe_slogan_secondary">نظّم قضاياك وجلساتك ومستنداتك وأتعابك من مكان واحد<br/>Organize your cases, hearings, documents and fees in one place</h3>
-  </div>
+<section class="container">
+    <div class="row justify-content-center text-center py-4">
+        <div class="col-lg-10">
+            <h1 style="color:#1F3A5F;font-weight:700;">Lawyer Case Management</h1>
+            <h3 dir="rtl" style="color:#B8962E;">إدارة قضايا مكاتب المحاماة</h3>
+            <p class="lead">
+                Run your law firm from Odoo: cases, hearings, legal deadlines, powers of attorney,
+                tasks, documents and fees, with a client portal and a mobile app for lawyers.
+                Fully translated to Arabic.
+            </p>
+            <p dir="rtl" class="lead">
+                أدِر مكتبك من أودو: القضايا والجلسات والمواعيد القانونية والتوكيلات والمهام والمستندات والأتعاب،
+                مع بوابة للموكلين وتطبيق جوال للمحامين. مترجم بالكامل إلى العربية.
+            </p>
+        </div>
+    </div>
+</section>
 
-  <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan">ما الذي يقدمه الموديول؟ / What does it do?</h2>
+<section class="container py-3">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">⚖️ Cases</h4>
+            <ul>
+                <li>Automatic case numbers (CASE/2026/0001), client, opposing party, court and responsible lawyer</li>
+                <li>Kanban, list, pivot and graph views; filters by status, type, court, lawyer and client</li>
+                <li>Chatter, activities and a printable PDF case summary</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">📅 Hearings and postponements</h4>
+            <ul>
+                <li>Hearing calendar with a filter per lawyer</li>
+                <li><b>Postpone</b> asks for the reason and the next date, creates the next hearing and emails the client</li>
+                <li>Automatic reminder 24 hours before each hearing</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">⏳ Legal deadlines</h4>
+            <ul>
+                <li>Appeal, cassation, objection and memorandum deadlines per case</li>
+                <li>The deadline is calculated from the judgment date and the period you configure</li>
+                <li>Reminder 3 days before, overdue deadlines in red, deadline calendar</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">📜 Powers of attorney</h4>
+            <ul>
+                <li>Number, type, notary office, issue and expiry dates and a scan of the document</li>
+                <li>Linked to the client's cases; warning on a case without a valid power of attorney</li>
+                <li>Reminder 30 days before expiry</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">💰 Fees and expenses</h4>
+            <ul>
+                <li>Total fees, paid, due, expenses and profit per case</li>
+                <li>Expense analysis by category, month, case and lawyer</li>
+                <li>Optional <b>Lawyer Case Management - Invoicing</b> module: invoice fees and get the paid amount from real payments</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">📊 Dashboard</h4>
+            <ul>
+                <li>Active cases, hearings and deadlines of the week, overdue tasks, powers of attorney to renew</li>
+                <li>Fees overview and cases by status</li>
+                <li>Every figure opens the matching list</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">🌐 Website and client portal</h4>
+            <ul>
+                <li>Law firm page at <code>/law-firm</code> and consultation request form at <code>/law-firm/request</code> (your homepage is not changed)</li>
+                <li>Turn a request into a case in one click; existing contacts are reused</li>
+                <li>Clients follow their cases, hearings and fees at <code>/my/cases</code> and download the documents you share with them</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h4 style="color:#1F3A5F;">📱 Mobile app for lawyers</h4>
+            <ul>
+                <li>Installable web app at <code>/law/app</code> (Android and iPhone home screen)</li>
+                <li>Today's figures, cases, hearings, deadlines and tasks; mark tasks done</li>
+                <li>Arabic and English, right-to-left aware</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-3 text-center">
+    <h4 style="color:#1F3A5F;">Screenshots</h4>
+    <p>Dashboard</p>
+    <img src="screenshot_dashboard.png" class="img img-fluid shadow mb-4" alt="Dashboard"/>
+    <p>Arabic, right to left</p>
+    <img src="screenshot_dashboard_ar.png" class="img img-fluid shadow mb-4" alt="Arabic dashboard"/>
+    <p>Case form: hearings, deadlines, tasks, documents, powers of attorney and fees</p>
+    <img src="screenshot_case_form.png" class="img img-fluid shadow mb-4" alt="Case form"/>
+    <p>Cases by status</p>
+    <img src="screenshot_cases.png" class="img img-fluid shadow mb-4" alt="Case kanban"/>
+    <p>Hearing calendar</p>
+    <img src="screenshot_hearings.png" class="img img-fluid shadow mb-4" alt="Hearing calendar"/>
+    <p>Website page for your firm</p>
+    <img src="screenshot_landing.png" class="img img-fluid shadow mb-4" alt="Law firm page"/>
+    <p>Mobile app for lawyers</p>
+    <img src="screenshot_app.png" class="img img-fluid shadow mb-4" style="max-width:320px" alt="Mobile app"/>
+</section>
+
+<section class="container py-3">
+    <h4 style="color:#1F3A5F;">🔒 Access rights</h4>
     <ul>
-      <li><b>القضايا:</b> رقم تلقائي لكل قضية (CASE/2026/0001)، وبيانات العميل والطرف الآخر والمحكمة والمحامي المسؤول.<br/>
-          <b>Cases:</b> automatic case numbers, client, opposing party, court and responsible lawyer.</li>
-      <li><b>الجلسات:</b> جدولة الجلسات وتسجيل نتيجتها، مع تذكير تلقائي قبل 24 ساعة.<br/>
-          <b>Hearings:</b> schedule hearings, record outcomes, and get an automatic reminder 24 hours before.</li>
-      <li><b>المستندات:</b> أرشيف لكل قضية مع المرفقات وتصنيفها (عقد، مذكرة، دليل، حكم).<br/>
-          <b>Documents:</b> a document archive per case with attachments and categories.</li>
-      <li><b>الأتعاب:</b> إجمالي الأتعاب والمدفوع والمتبقي لكل قضية.<br/>
-          <b>Fees:</b> track total fees, amount paid and balance due for each case.</li>
-      <li><b>الصلاحيات:</b> المحامي يرى قضاياه فقط، والمدير يرى الكل.<br/>
-          <b>Permissions:</b> lawyers see only their own cases; managers see everything.</li>
+        <li><b>Lawyer</b>: sees only the cases they are responsible for, with their hearings, deadlines, tasks, documents and expenses.</li>
+        <li><b>Manager</b>: sees and configures everything (courts, deadline types, consultation requests).</li>
+        <li>Clients only reach their own cases through the portal, and only documents marked "Share with client".</li>
     </ul>
-  </div>
+</section>
 
-  <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan">الإعدادات / Setup</h2>
+<section class="container py-3">
+    <h4 style="color:#1F3A5F;">Getting started</h4>
     <ol>
-      <li>ثبّت الموديول ثم اذهب إلى Settings &gt; Users وأضف المستخدمين لمجموعة Lawyer أو Manager.<br/>
-          Install the module, then add users to the Lawyer or Manager group under Settings &gt; Users.</li>
-      <li>أضف المحاكم من قائمة Law Firm &gt; Configuration &gt; Courts.<br/>
-          Add courts from Law Firm &gt; Configuration &gt; Courts.</li>
+        <li>Install the app, then give your users the <b>Lawyer</b> or <b>Manager</b> role in <i>Settings &gt; Users</i>.</li>
+        <li>Add your courts and check the deadline periods in <i>Law Firm &gt; Configuration</i>.</li>
+        <li>Create a case, add hearings, deadlines and the power of attorney.</li>
+        <li>Optionally link <code>/law-firm</code> from your website menu.</li>
     </ol>
-  </div>
-
-  <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan">لقطات من الموديول / Screenshots</h2>
-    <img src="screenshot_cases.png" class="img img-fluid" alt="Cases list"/>
-    <img src="screenshot_case_form.png" class="img img-fluid" alt="Case form"/>
-    <img src="screenshot_hearings.png" class="img img-fluid" alt="Hearings"/>
-  </div>
-
-  <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan">الدعم والترخيص / Support and License</h2>
-    <p>الترخيص: LGPL-3 / License: LGPL-3</p>
-  </div>
+    <p class="text-muted">
+        The default deadline periods (appeal 40 days, cassation 60 days, objection 10 days) are only a starting point:
+        check them against the law of your country before relying on them.
+    </p>
 </section>

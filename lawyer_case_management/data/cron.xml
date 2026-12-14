@@ -18,4 +18,22 @@
         <field name="interval_type">days</field>
         <field name="active" eval="True"/>
     </record>
+    <record id="ir_cron_law_deadline_reminders" model="ir.cron">
+        <field name="name">Lawyer: Legal Deadline Reminders</field>
+        <field name="model_id" ref="model_law_case_deadline"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_deadline_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_law_poa_expiry" model="ir.cron">
+        <field name="name">Lawyer: Power of Attorney Expiry Reminders</field>
+        <field name="model_id" ref="model_law_power_attorney"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_expiry_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>

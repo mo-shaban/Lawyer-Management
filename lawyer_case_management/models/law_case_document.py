@@ -6,7 +6,7 @@ class LawCaseDocument(models.Model):
     _description = "Case Document"
     _order = "document_date desc, id desc"
 
-    case_id = fields.Many2one("law.case", string="Case", required=True, ondelete="cascade")
+    case_id = fields.Many2one("law.case", string="Case", required=True, ondelete="cascade", index=True)
     name = fields.Char(required=True)
     document_type = fields.Selection(
         [
@@ -23,3 +23,6 @@ class LawCaseDocument(models.Model):
     document_date = fields.Date(default=fields.Date.context_today)
     attachment = fields.Binary(attachment=True)
     attachment_name = fields.Char()
+    share_with_client = fields.Boolean(
+        help="Show this document to the client in their portal and let them download it.",
+    )

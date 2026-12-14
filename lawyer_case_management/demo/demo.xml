@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.user_demo" model="res.users">
+        <field name="groups_id" eval="[(4, ref('lawyer_case_management.group_law_lawyer'))]"/>
+    </record>
+
+    <!-- Courts -->
+    <record id="demo_court_cairo_first" model="law.court">
+        <field name="name">North Cairo Court of First Instance</field>
+        <field name="city">Cairo</field>
+        <field name="court_type">first_instance</field>
+    </record>
+    <record id="demo_court_cairo_appeal" model="law.court">
+        <field name="name">Cairo Court of Appeal</field>
+        <field name="city">Cairo</field>
+        <field name="court_type">appeal</field>
+    </record>
+    <record id="demo_court_economic" model="law.court">
+        <field name="name">Cairo Economic Court</field>
+        <field name="city">Cairo</field>
+        <field name="court_type">commercial</field>
+    </record>
+    <record id="demo_court_family" model="law.court">
+        <field name="name">Giza Family Court</field>
+        <field name="city">Giza</field>
+        <field name="court_type">family</field>
+    </record>
+
+    <!-- Clients -->
+    <record id="demo_client_nile" model="res.partner">
+        <field name="name">Nile Trading Co.</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">legal@niletrading.example.com</field>
+        <field name="phone">+20 2 2345 6789</field>
+        <field name="city">Cairo</field>
+    </record>
+    <record id="demo_client_sara" model="res.partner">
+        <field name="name">Sara Hassan</field>
+        <field name="email">sara.hassan@example.com</field>
+        <field name="phone">+20 100 123 4567</field>
+    </record>
+    <record id="demo_client_omar" model="res.partner">
+        <field name="name">Omar Khaled</field>
+        <field name="email">omar.khaled@example.com</field>
+        <field name="phone">+20 111 765 4321</field>
+    </record>
+
+    <!-- Cases -->
+    <record id="demo_case_supply" model="law.case">
+        <field name="title">Unpaid supply contract</field>
+        <field name="client_id" ref="demo_client_nile"/>
+        <field name="opposing_party">Delta Foods S.A.E.</field>
+        <field name="case_type">commercial</field>
+        <field name="court_id" ref="demo_court_economic"/>
+        <field name="lawyer_id" ref="base.user_admin"/>
+        <field name="filing_date" eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="state">open</field>
+        <field name="fee_total">60000</field>
+        <field name="fee_paid">35000</field>
+        <field name="description"><![CDATA[<p>Claim for the unpaid balance of a 2025 supply contract, with late-payment interest.</p>]]></field>
+    </record>
+    <record id="demo_case_custody" model="law.case">
+        <field name="title">Child custody</field>
+        <field name="client_id" ref="demo_client_sara"/>
+        <field name="opposing_party">Karim Adel</field>
+        <field name="case_type">family</field>
+        <field name="court_id" ref="demo_court_family"/>
+        <field name="lawyer_id" ref="base.user_demo"/>
+        <field name="filing_date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="state">open</field>
+        <field name="fee_total">20000</field>
+        <field name="fee_paid">10000</field>
+    </record>
+    <record id="demo_case_dismissal" model="law.case">
+        <field name="title">Unfair dismissal compensation</field>
+        <field name="client_id" ref="demo_client_omar"/>
+        <field name="opposing_party">Horizon Hotels</field>
+        <field name="case_type">labor</field>
+        <field name="court_id" ref="demo_court_cairo_first"/>
+        <field name="lawyer_id" ref="base.user_admin"/>
+        <field name="filing_date" eval="(DateTime.today() - relativedelta(months=9)).strftime('%Y-%m-%d')"/>
+        <field name="state">won</field>
+        <field name="fee_total">15000</field>
+        <field name="fee_paid">15000</field>
+    </record>
+    <record id="demo_case_lease" model="law.case">
+        <field name="title">Warehouse lease termination</field>
+        <field name="client_id" ref="demo_client_nile"/>
+        <field name="opposing_party">El Salam Real Estate</field>
+        <field name="case_type">civil</field>
+        <field name="court_id" ref="demo_court_cairo_appeal"/>
+        <field name="lawyer_id" ref="base.user_admin"/>
+        <field name="filing_date" eval="(DateTime.today() - relativedelta(months=7)).strftime('%Y-%m-%d')"/>
+        <field name="state">pending</field>
+        <field name="fee_total">40000</field>
+        <field name="fee_paid">40000</field>
+    </record>
+    <record id="demo_case_draft" model="law.case">
+        <field name="title">Trademark infringement (study)</field>
+        <field name="client_id" ref="demo_client_nile"/>
+        <field name="case_type">commercial</field>
+        <field name="lawyer_id" ref="base.user_admin"/>
+    </record>
+
+    <!-- Hearings -->
+    <record id="demo_hearing_supply_1" model="law.hearing">
+        <field name="case_id" ref="demo_case_supply"/>
+        <field name="hearing_date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d 08:00:00')"/>
+        <field name="state">done</field>
+        <field name="outcome">Experts' office appointed to review the invoices.</field>
+    </record>
+    <record id="demo_hearing_supply_2" model="law.hearing">
+        <field name="case_id" ref="demo_case_supply"/>
+        <field name="hearing_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d 08:00:00')"/>
+    </record>
+    <record id="demo_hearing_custody_1" model="law.hearing">
+        <field name="case_id" ref="demo_case_custody"/>
+        <field name="hearing_date" eval="(DateTime.today() + relativedelta(days=6)).strftime('%Y-%m-%d 09:30:00')"/>
+    </record>
+    <record id="demo_hearing_lease_1" model="law.hearing">
+        <field name="case_id" ref="demo_case_lease"/>
+        <field name="hearing_date" eval="(DateTime.today() + relativedelta(days=12)).strftime('%Y-%m-%d 10:00:00')"/>
+        <field name="notes">Judgment expected.</field>
+    </record>
+    <record id="demo_hearing_dismissal_1" model="law.hearing">
+        <field name="case_id" ref="demo_case_dismissal"/>
+        <field name="hearing_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d 08:00:00')"/>
+        <field name="state">done</field>
+        <field name="outcome">Judgment in favour of the client: twelve months of salary as compensation.</field>
+    </record>
+
+    <!-- Deadlines -->
+    <record id="demo_deadline_dismissal_appeal" model="law.case.deadline">
+        <field name="case_id" ref="demo_case_dismissal"/>
+        <field name="type_id" ref="deadline_type_appeal"/>
+        <field name="name">Watch for an appeal by the employer</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_deadline_supply_memo" model="law.case.deadline">
+        <field name="case_id" ref="demo_case_supply"/>
+        <field name="type_id" ref="deadline_type_memo"/>
+        <field name="name">Reply to the experts' report</field>
+        <field name="start_date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- Tasks -->
+    <record id="demo_task_supply_invoices" model="law.task">
+        <field name="name">Collect the original invoices from the client</field>
+        <field name="case_id" ref="demo_case_supply"/>
+        <field name="deadline" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_task_custody_report" model="law.task">
+        <field name="name">Request the social worker report</field>
+        <field name="case_id" ref="demo_case_custody"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="deadline" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="state">in_progress</field>
+    </record>
+
+    <!-- Expenses -->
+    <record id="demo_expense_supply_fees" model="law.case.expense">
+        <field name="case_id" ref="demo_case_supply"/>
+        <field name="name">Court filing fees</field>
+        <field name="category">court_fees</field>
+        <field name="amount">2500</field>
+    </record>
+    <record id="demo_expense_lease_notary" model="law.case.expense">
+        <field name="case_id" ref="demo_case_lease"/>
+        <field name="name">Official copies of the lease</field>
+        <field name="category">notary</field>
+        <field name="amount">800</field>
+    </record>
+
+    <!-- Powers of attorney -->
+    <record id="demo_poa_nile" model="law.power.attorney">
+        <field name="name">2451 / A / 2025</field>
+        <field name="client_id" ref="demo_client_nile"/>
+        <field name="attorney_type">general</field>
+        <field name="notary_office">Heliopolis Notary Office</field>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(years=1)).strftime('%Y-%m-%d')"/>
+        <field name="expiry_date" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="lawyer_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="case_ids" eval="[(6, 0, [ref('demo_case_supply'), ref('demo_case_lease')])]"/>
+    </record>
+    <record id="demo_poa_sara" model="law.power.attorney">
+        <field name="name">889 / F / 2026</field>
+        <field name="client_id" ref="demo_client_sara"/>
+        <field name="attorney_type">litigation</field>
+        <field name="notary_office">Dokki Notary Office</field>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        <field name="lawyer_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="case_ids" eval="[(6, 0, [ref('demo_case_custody')])]"/>
+    </record>
+
+    <!-- Website request -->
+    <record id="demo_request_1" model="law.consultation.request">
+        <field name="name">Mona Fathy</field>
+        <field name="phone">+20 122 555 0101</field>
+        <field name="email">mona.fathy@example.com</field>
+        <field name="case_type">family</field>
+        <field name="message">I would like advice about an inheritance dispute with my brothers.</field>
+    </record>
+</odoo>

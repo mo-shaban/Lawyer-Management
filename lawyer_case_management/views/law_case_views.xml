@@ -4,16 +4,55 @@
         <field name="name">law.case.list</field>
         <field name="model">law.case</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="state in ('closed', 'lost')" decoration-success="state == 'won'">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="client_id"/>
                 <field name="case_type"/>
-                <field name="court_id"/>
-                <field name="lawyer_id"/>
-                <field name="fee_due" sum="Total Due"/>
-                <field name="state" widget="badge"/>
+                <field name="court_id" optional="show"/>
+                <field name="lawyer_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="next_hearing_date" optional="show" options="{'show_seconds': False}"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="fee_total" sum="Total Fees" optional="hide"/>
+                <field name="fee_due" sum="Total Due" optional="show"/>
+                <field name="profit" sum="Total Profit" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('open', 'pending')"
+                       decoration-success="state == 'won'"
+                       decoration-danger="state == 'lost'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_law_case_kanban" model="ir.ui.view">
+        <field name="name">law.case.kanban</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" sample="1" quick_create="false">
+                <field name="currency_id"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="name" class="fw-bold"/>
+                            <field name="case_type" class="ms-auto badge text-bg-light"/>
+                        </div>
+                        <field name="title" class="text-truncate"/>
+                        <field name="client_id" class="text-muted"/>
+                        <div t-if="record.next_hearing_date.raw_value" class="small">
+                            <i class="fa fa-gavel me-1" title="Next hearing"/>
+                            <field name="next_hearing_date" options="{'show_seconds': False}"/>
+                        </div>
+                        <footer class="pt-1">
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <span t-if="record.fee_due.raw_value" class="small text-muted ms-2">
+                                Due: <field name="fee_due"/>
+                            </span>
+                            <field name="lawyer_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -27,9 +66,12 @@
                             class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_close" type="object" string="Close Case"
                             invisible="state in ('closed', 'draft')"/>
-                    <field name="state" widget="statusbar"
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"
                            statusbar_visible="draft,open,pending,won,lost,closed"/>
                 </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not missing_power_attorney">
+                    This case has no valid power of attorney.
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_print_report" type="object" class="oe_stat_button"
@@ -38,7 +80,14 @@
                                 icon="fa-gavel">
                             <field name="hearing_count" widget="statinfo" string="Hearings"/>
                         </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button"
+                                icon="fa-tasks">
+                            <field name="open_task_count" widget="statinfo" string="Open Tasks"/>
+                        </button>
                     </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="missing_power_attorney" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                         <h2><field name="title" placeholder="Case title..."/></h2>
@@ -51,21 +100,58 @@
                         <group string="Case Details">
                             <field name="case_type"/>
                             <field name="court_id"/>
-                            <field name="lawyer_id"/>
+                            <field name="lawyer_id" widget="many2one_avatar_user"/>
                             <field name="filing_date"/>
+                            <field name="next_hearing_date" invisible="not next_hearing_date" options="{'show_seconds': False}"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Description" name="description">
-                            <field name="description"/>
+                            <field name="description" placeholder="Facts of the case, claims, strategy..."/>
                         </page>
                         <page string="Hearings" name="hearings">
                             <field name="hearing_ids">
-                                <list editable="bottom">
-                                    <field name="hearing_date"/>
-                                    <field name="court_id"/>
-                                    <field name="state" widget="badge"/>
+                                <list editable="bottom" decoration-muted="state in ('done', 'cancelled')">
+                                    <field name="hearing_date" options="{'show_seconds': False}"/>
+                                    <field name="court_id" optional="hide"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'scheduled'"
+                                           decoration-warning="state == 'postponed'"
+                                           decoration-success="state == 'done'"/>
                                     <field name="outcome"/>
+                                    <field name="postpone_reason" optional="hide"/>
+                                    <button name="action_postpone" type="object" string="Postpone"
+                                            icon="fa-clock-o" invisible="state != 'scheduled' or not id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deadlines" name="deadlines">
+                            <field name="deadline_ids" context="{'default_case_id': id}">
+                                <list editable="bottom"
+                                      decoration-danger="is_overdue"
+                                      decoration-warning="state == 'open' and days_left &lt;= 3"
+                                      decoration-muted="state != 'open'">
+                                    <field name="type_id"/>
+                                    <field name="name"/>
+                                    <field name="start_date"/>
+                                    <field name="deadline_date"/>
+                                    <field name="days_left" invisible="state != 'open'"/>
+                                    <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="is_overdue" column_invisible="1"/>
+                                    <button name="action_done" type="object" icon="fa-check"
+                                            title="Mark as done" invisible="state != 'open' or not id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tasks" name="tasks">
+                            <field name="task_ids">
+                                <list editable="bottom" decoration-danger="is_overdue" decoration-muted="state == 'done'">
+                                    <field name="name"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="deadline"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="is_overdue" column_invisible="1"/>
                                 </list>
                             </field>
                         </page>
@@ -77,31 +163,38 @@
                                     <field name="document_type"/>
                                     <field name="attachment" filename="attachment_name"/>
                                     <field name="attachment_name" column_invisible="1"/>
+                                    <field name="share_with_client" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Powers of Attorney" name="power_attorney">
+                            <field name="power_attorney_ids"
+                                   domain="[('client_id', 'child_of', client_id)]"
+                                   context="{'default_client_id': client_id}">
+                                <list decoration-danger="status in ('expired', 'revoked')"
+                                      decoration-warning="status == 'expiring'">
+                                    <field name="name"/>
+                                    <field name="attorney_type"/>
+                                    <field name="issue_date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="status" widget="badge"/>
                                 </list>
                             </field>
                         </page>
                         <page string="Fees" name="fees">
                             <group>
-                                <field name="currency_id" invisible="1"/>
-                                <field name="fee_total"/>
-                                <field name="fee_paid"/>
-                                <field name="fee_due"/>
-                                <field name="expense_total"/>
-                                <field name="profit"/>
+                                <group name="fees_main">
+                                    <field name="currency_id" groups="base.group_multi_currency"/>
+                                    <field name="fee_total"/>
+                                    <field name="fee_paid"/>
+                                    <field name="fee_due"/>
+                                </group>
+                                <group name="fees_result">
+                                    <field name="expense_total"/>
+                                    <field name="profit"/>
+                                </group>
                             </group>
-                        </page>
-                        <page string="Tasks" name="tasks">
-                            <field name="task_ids">
-                                <list editable="bottom">
-                                    <field name="name"/>
-                                    <field name="user_id"/>
-                                    <field name="deadline"/>
-                                    <field name="state" widget="badge"/>
-                                    <field name="is_overdue" column_invisible="1"/>
-                                </list>
-                            </field>
-                        </page>
-                        <page string="Expenses" name="expenses">
+                            <separator string="Expenses"/>
                             <field name="expense_ids">
                                 <list editable="bottom">
                                     <field name="date"/>
@@ -113,7 +206,6 @@
                             </field>
                         </page>
                     </notebook>
-                    <separator/>
                 </sheet>
                 <chatter/>
             </form>
@@ -129,26 +221,73 @@
                 <field name="title"/>
                 <field name="client_id"/>
                 <field name="opposing_party"/>
-                <separator/>
-                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
-                <filter string="Pending Judgment" name="pending" domain="[('state', '=', 'pending')]"/>
-                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+                <field name="lawyer_id"/>
+                <field name="court_id"/>
                 <separator/>
                 <filter string="My Cases" name="my_cases" domain="[('lawyer_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Active Cases" name="active_cases" domain="[('state', 'in', ('open', 'pending'))]"/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Pending Judgment" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Closed" name="closed" domain="[('state', 'in', ('won', 'lost', 'closed'))]"/>
+                <separator/>
+                <filter string="Fees Due" name="fees_due" domain="[('fee_due', '&gt;', 0)]"/>
+                <filter string="Filing Date" name="filing_date" date="filing_date"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
                 <group expand="0" string="Group By">
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Case Type" name="group_type" context="{'group_by': 'case_type'}"/>
                     <filter string="Court" name="group_court" context="{'group_by': 'court_id'}"/>
+                    <filter string="Lawyer" name="group_lawyer" context="{'group_by': 'lawyer_id'}"/>
+                    <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
                 </group>
             </search>
+        </field>
+    </record>
+
+    <record id="view_law_case_pivot" model="ir.ui.view">
+        <field name="name">law.case.pivot</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <pivot string="Case Analysis" sample="1">
+                <field name="lawyer_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="fee_total" type="measure"/>
+                <field name="fee_paid" type="measure"/>
+                <field name="fee_due" type="measure"/>
+                <field name="profit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_law_case_graph" model="ir.ui.view">
+        <field name="name">law.case.graph</field>
+        <field name="model">law.case</field>
+        <field name="arch" type="xml">
+            <graph string="Case Analysis" type="bar" stacked="1" sample="1">
+                <field name="case_type"/>
+                <field name="state"/>
+            </graph>
         </field>
     </record>
 
     <record id="action_law_case" model="ir.actions.act_window">
         <field name="name">Cases</field>
         <field name="res_model">law.case</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
         <field name="search_view_id" ref="view_law_case_search"/>
         <field name="context">{'search_default_my_cases': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first case</p>
+            <p>Track the client, court, hearings, deadlines, documents and fees of every case.</p>
+        </field>
+    </record>
+
+    <record id="action_law_case_analysis" model="ir.actions.act_window">
+        <field name="name">Case Analysis</field>
+        <field name="res_model">law.case</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_law_case_search"/>
     </record>
 </odoo>

@@ -7,11 +7,46 @@
             <list decoration-danger="is_overdue" decoration-muted="state == 'done'">
                 <field name="name"/>
                 <field name="case_id"/>
-                <field name="user_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="deadline"/>
-                <field name="state" widget="badge"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
                 <field name="is_overdue" column_invisible="1"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_law_task_form" model="ir.ui.view">
+        <field name="name">law.task.form</field>
+        <field name="model">law.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Start"
+                            class="btn-primary" invisible="state != 'todo'"/>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Prepare the defence memorandum"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="case_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="deadline" decoration-danger="is_overdue"/>
+                            <field name="is_overdue" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Details..."/>
+                </sheet>
+            </form>
         </field>
     </record>
 
@@ -22,8 +57,16 @@
             <search>
                 <field name="name"/>
                 <field name="case_id"/>
-                <filter string="Open" name="open" domain="[('state', '!=', 'done')]"/>
+                <field name="user_id"/>
                 <filter string="My Tasks" name="mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Open" name="open" domain="[('state', '!=', 'done')]"/>
+                <filter string="Overdue" name="overdue" domain="[('is_overdue', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Assigned To" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Case" name="group_case" context="{'group_by': 'case_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
             </search>
         </field>
     </record>
