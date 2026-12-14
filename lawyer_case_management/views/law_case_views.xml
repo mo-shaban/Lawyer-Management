@@ -14,6 +14,7 @@
                 <field name="next_hearing_date" optional="show" options="{'show_seconds': False}"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="fee_total" sum="Total Fees" optional="hide"/>
+                <field name="fee_invoiced" sum="Total Invoiced" optional="hide"/>
                 <field name="fee_due" sum="Total Due" optional="show"/>
                 <field name="profit" sum="Total Profit" optional="hide"/>
                 <field name="state" widget="badge"
@@ -66,6 +67,9 @@
                             class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_close" type="object" string="Close Case"
                             invisible="state in ('closed', 'draft')"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            groups="account.group_account_invoice"
+                            invisible="state == 'draft' or fee_total &lt;= fee_invoiced + fee_paid_manual"/>
                     <field name="state" widget="statusbar" options="{'clickable': '1'}"
                            statusbar_visible="draft,open,pending,won,lost,closed"/>
                 </header>
@@ -83,6 +87,10 @@
                         <button name="action_view_tasks" type="object" class="oe_stat_button"
                                 icon="fa-tasks">
                             <field name="open_task_count" widget="statinfo" string="Open Tasks"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button"
+                                icon="fa-pencil-square-o" groups="account.group_account_invoice">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
                         </button>
                     </div>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
@@ -186,6 +194,8 @@
                                 <group name="fees_main">
                                     <field name="currency_id" groups="base.group_multi_currency"/>
                                     <field name="fee_total"/>
+                                    <field name="fee_invoiced"/>
+                                    <field name="fee_paid_manual"/>
                                     <field name="fee_paid"/>
                                     <field name="fee_due"/>
                                 </group>

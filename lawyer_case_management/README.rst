@@ -29,9 +29,13 @@ Features
 Invoicing
 =========
 
-Install **Lawyer Case Management - Invoicing** (``lawyer_case_management_account``,
-installed automatically with Invoicing) to create fee invoices from a case and
-compute the paid amount from real payments.
+Included in the module (Odoo's free *Invoicing* app is installed with it):
+
+* **Create Invoice** on a case drafts a customer invoice for the fees not invoiced yet.
+* *Invoiced* and *Paid* are computed from posted invoices, credit notes and
+  payments, untaxed, so VAT is never counted as fees.
+* Cash or older payments go in *Paid Outside Invoices*.
+* Invoices smart button on the case; *Legal Case* field and filter on invoices.
 
 Configuration
 =============
@@ -51,6 +55,15 @@ Access rights
 
 Changelog
 =========
+
+18.0.7.0.0
+----------
+
+* The invoicing add-on ``lawyer_case_management_account`` is merged into this
+  module, which now depends on Invoicing. Upgrading keeps the paid amounts:
+  hand-typed amounts move to *Paid Outside Invoices*, and databases that had
+  the add-on installed are taken over automatically.
+* Hearing dates without seconds in the portal and the case report.
 
 18.0.6.0.0
 ----------
