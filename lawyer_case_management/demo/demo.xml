@@ -56,7 +56,7 @@
         <field name="filing_date" eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')"/>
         <field name="state">open</field>
         <field name="fee_total">60000</field>
-        <field name="fee_paid">35000</field>
+        <field name="fee_paid_manual">35000</field>
         <field name="description"><![CDATA[<p>Claim for the unpaid balance of a 2025 supply contract, with late-payment interest.</p>]]></field>
     </record>
     <record id="demo_case_custody" model="law.case">
@@ -69,7 +69,7 @@
         <field name="filing_date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
         <field name="state">open</field>
         <field name="fee_total">20000</field>
-        <field name="fee_paid">10000</field>
+        <field name="fee_paid_manual">10000</field>
     </record>
     <record id="demo_case_dismissal" model="law.case">
         <field name="title">Unfair dismissal compensation</field>
@@ -81,7 +81,7 @@
         <field name="filing_date" eval="(DateTime.today() - relativedelta(months=9)).strftime('%Y-%m-%d')"/>
         <field name="state">won</field>
         <field name="fee_total">15000</field>
-        <field name="fee_paid">15000</field>
+        <field name="fee_paid_manual">15000</field>
     </record>
     <record id="demo_case_lease" model="law.case">
         <field name="title">Warehouse lease termination</field>
@@ -93,7 +93,7 @@
         <field name="filing_date" eval="(DateTime.today() - relativedelta(months=7)).strftime('%Y-%m-%d')"/>
         <field name="state">pending</field>
         <field name="fee_total">40000</field>
-        <field name="fee_paid">40000</field>
+        <field name="fee_paid_manual">40000</field>
     </record>
     <record id="demo_case_draft" model="law.case">
         <field name="title">Trademark infringement (study)</field>

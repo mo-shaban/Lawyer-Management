@@ -1,6 +1,3 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* lawyer_case_management
 #
 msgid ""
 msgstr ""
@@ -194,6 +191,12 @@ msgstr "أضف الجلسات من القضية، وستظهر هنا وفي ا�
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__administrative model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__administrative
 msgid "Administrative"
 msgstr "إدارية"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "All the fees of this case are already invoiced."
+msgstr "تمت فوترة جميع أتعاب هذه القضية بالفعل."
 
 #. module: lawyer_case_management
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__amount
@@ -474,6 +477,11 @@ msgstr "المحاكم"
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_form
 msgid "Create Case"
 msgstr "إنشاء قضية"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
 
 #. module: lawyer_case_management
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_deadline__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_document__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_case_expense__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_court__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_deadline_type__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing_postpone_wizard__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__create_uid model:ir.model.fields,field_description:lawyer_case_management.field_law_task__create_uid
@@ -883,6 +891,21 @@ msgid "In Progress"
 msgstr "جارية"
 
 #. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__invoice_count
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_invoiced
+msgid "Invoiced"
+msgstr "المفوتر"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__invoice_ids model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: lawyer_case_management
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_is_follower model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
@@ -896,6 +919,11 @@ msgstr "متأخر"
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__issue_date
 msgid "Issue Date"
 msgstr "تاريخ الإصدار"
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
 
 #. module: lawyer_case_management
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case_document__document_type__judgment
@@ -984,7 +1012,7 @@ msgid "Leave your details and our team will contact you."
 msgstr "اترك بياناتك وسيتواصل معك فريقنا."
 
 #. module: lawyer_case_management
-#: model:ir.model,name:lawyer_case_management.model_law_case
+#: model:ir.model,name:lawyer_case_management.model_law_case model:ir.model.fields,field_description:lawyer_case_management.field_account_bank_statement_line__law_case_id model:ir.model.fields,field_description:lawyer_case_management.field_account_move__law_case_id
 msgid "Legal Case"
 msgstr "قضية قانونية"
 
@@ -997,6 +1025,12 @@ msgstr "نوع الموعد القانوني"
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
 msgid "Legal advice you can rely on"
 msgstr "استشارة قانونية يمكنك الاعتماد عليها"
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "Legal fees - %s"
+msgstr "أتعاب محاماة - %s"
 
 #. module: lawyer_case_management
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_power_attorney__attorney_type__litigation
@@ -1298,6 +1332,11 @@ msgid "Paid"
 msgstr "المدفوع"
 
 #. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_paid_manual
+msgid "Paid Outside Invoices"
+msgstr "مدفوع خارج الفواتير"
+
+#. module: lawyer_case_management
 #. odoo-python
 #: code:addons/lawyer_case_management/models/law_case.py:0
 msgid "Paid amount cannot exceed the total fees."
@@ -1312,6 +1351,11 @@ msgstr "المدفوع خارج الفواتير مضافًا إليه الجز�
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
 msgid "Parties"
 msgstr "الأطراف"
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__fee_paid_manual
+msgid "Payments received without an invoice, e.g. cash or payments before invoicing was used."
+msgstr "دفعات مستلمة بدون فاتورة، مثل الدفع النقدي أو الدفعات السابقة لاستخدام الفواتير."
 
 #. module: lawyer_case_management
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__state__pending model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_search
@@ -1632,6 +1676,11 @@ msgstr "إجمالي الأتعاب"
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
+msgid "Total Invoiced"
+msgstr "إجمالي المفوتر"
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
 msgid "Total Profit"
 msgstr "إجمالي الربح"
 
@@ -1654,6 +1703,11 @@ msgstr "النوع"
 #: model:ir.model.fields,help:lawyer_case_management.field_law_case__activity_exception_decoration model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_exception_decoration model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__fee_invoiced
+msgid "Untaxed amount of posted customer invoices, minus credit notes."
+msgstr "المبلغ غير الخاضع للضريبة في فواتير العملاء المرحّلة، مطروحًا منه الإشعارات الدائنة."
 
 #. module: lawyer_case_management
 #. odoo-javascript

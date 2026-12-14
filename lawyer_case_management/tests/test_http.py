@@ -28,7 +28,7 @@ class TestHttp(HttpCase):
         for url in ("/law-firm", "/law-firm/request"):
             res = self.url_open(url)
             self.assertEqual(res.status_code, 200, url)
-        self.assertIn("Request a consultation", self.url_open("/law-firm").text)
+        self.assertIn('href="/law-firm/request"', self.url_open("/law-firm").text)
 
     def test_homepage_untouched(self):
         self.assertFalse(self.env.ref("lawyer_case_management.law_homepage", raise_if_not_found=False))

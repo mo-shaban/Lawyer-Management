@@ -7,3 +7,4 @@ from . import law_task
 from . import law_consultation_request
 from . import law_power_attorney
 from . import law_deadline
+from . import account_move
