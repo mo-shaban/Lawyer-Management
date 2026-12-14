@@ -41,7 +41,7 @@
                     <tr t-foreach="cases" t-as="case">
                         <td><a t-att-href="'/my/cases/%s' % case.id" t-out="case.name"/></td>
                         <td t-out="case.title"/>
-                        <td><span t-field="case.next_hearing_date"/></td>
+                        <td><span t-field="case.next_hearing_date" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></td>
                         <td class="text-end"><span t-field="case.fee_due"/></td>
                         <td class="text-end"><span class="badge text-bg-light" t-field="case.state"/></td>
                     </tr>
@@ -76,7 +76,7 @@
                         <thead><tr><th>Date</th><th>Status</th><th>Outcome</th></tr></thead>
                         <tbody>
                             <tr t-foreach="case.hearing_ids" t-as="hearing">
-                                <td><span t-field="hearing.hearing_date"/></td>
+                                <td><span t-field="hearing.hearing_date" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></td>
                                 <td><span t-field="hearing.state"/></td>
                                 <td><span t-field="hearing.outcome"/></td>
                             </tr>

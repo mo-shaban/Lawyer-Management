@@ -22,14 +22,14 @@ class TestCase(LawCommon):
 
     def test_fees_and_profit(self):
         self.case_a.write({
-            "fee_total": 1000, "fee_paid": 400,
+            "fee_total": 1000, "fee_paid_manual": 400,
             "expense_ids": [(0, 0, {"name": "Stamp", "amount": 50})],
         })
         self.assertEqual(self.case_a.fee_due, 600)
         self.assertEqual(self.case_a.expense_total, 50)
         self.assertEqual(self.case_a.profit, 350)
         with self.assertRaises(ValidationError):
-            self.case_a.fee_paid = 2000
+            self.case_a.fee_paid_manual = 2000
 
     def test_next_hearing_date(self):
         later, sooner = self.in_days(10), self.in_days(3)

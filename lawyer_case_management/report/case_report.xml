@@ -31,7 +31,7 @@
                     <thead><tr><th>Date</th><th>Status</th><th>Outcome / Decision</th></tr></thead>
                     <tbody>
                         <tr t-foreach="case.hearing_ids" t-as="h">
-                            <td><span t-field="h.hearing_date"/></td>
+                            <td><span t-field="h.hearing_date" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></td>
                             <td><span t-field="h.state"/></td>
                             <td><span t-field="h.outcome"/><t t-if="h.postpone_reason"> <span t-field="h.postpone_reason"/></t></td>
                         </tr>

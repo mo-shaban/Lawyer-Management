@@ -32,7 +32,7 @@ class TestHearing(LawCommon):
         message = new.message_ids.filtered(lambda m: m.message_type == "comment")
         self.assertEqual(len(message), 1)
         self.assertIn(self.client, message.partner_ids)
-        self.assertIn("postponed", message.body)
+        self.assertIn(self.case_a.name, message.body)
 
     def test_postpone_without_notification(self):
         result = self._postpone(notify_client=False)

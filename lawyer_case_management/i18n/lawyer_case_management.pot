@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 14:10+0000\n"
-"PO-Revision-Date: 2026-12-14 14:10+0000\n"
+"POT-Creation-Date: 2026-12-14 16:14+0000\n"
+"PO-Revision-Date: 2026-12-14 16:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -195,6 +195,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_case__case_type__administrative
 #: model:ir.model.fields.selection,name:lawyer_case_management.selection__law_consultation_request__case_type__administrative
 msgid "Administrative"
+msgstr ""
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "All the fees of this case are already invoiced."
 msgstr ""
 
 #. module: lawyer_case_management
@@ -525,6 +531,11 @@ msgstr ""
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_consultation_form
 msgid "Create Case"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Create Invoice"
 msgstr ""
 
 #. module: lawyer_case_management
@@ -1052,6 +1063,22 @@ msgid "In Progress"
 msgstr ""
 
 #. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__invoice_ids
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
+msgid "Invoices"
+msgstr ""
+
+#. module: lawyer_case_management
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__message_is_follower
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_consultation_request__message_is_follower
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_hearing__message_is_follower
@@ -1068,6 +1095,11 @@ msgstr ""
 #. module: lawyer_case_management
 #: model:ir.model.fields,field_description:lawyer_case_management.field_law_power_attorney__issue_date
 msgid "Issue Date"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model:ir.model,name:lawyer_case_management.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: lawyer_case_management
@@ -1185,6 +1217,8 @@ msgstr ""
 
 #. module: lawyer_case_management
 #: model:ir.model,name:lawyer_case_management.model_law_case
+#: model:ir.model.fields,field_description:lawyer_case_management.field_account_bank_statement_line__law_case_id
+#: model:ir.model.fields,field_description:lawyer_case_management.field_account_move__law_case_id
 msgid "Legal Case"
 msgstr ""
 
@@ -1196,6 +1230,12 @@ msgstr ""
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.law_firm_landing
 msgid "Legal advice you can rely on"
+msgstr ""
+
+#. module: lawyer_case_management
+#. odoo-python
+#: code:addons/lawyer_case_management/models/law_case.py:0
+msgid "Legal fees - %s"
 msgstr ""
 
 #. module: lawyer_case_management
@@ -1556,6 +1596,11 @@ msgid "Paid"
 msgstr ""
 
 #. module: lawyer_case_management
+#: model:ir.model.fields,field_description:lawyer_case_management.field_law_case__fee_paid_manual
+msgid "Paid Outside Invoices"
+msgstr ""
+
+#. module: lawyer_case_management
 #. odoo-python
 #: code:addons/lawyer_case_management/models/law_case.py:0
 msgid "Paid amount cannot exceed the total fees."
@@ -1569,6 +1614,13 @@ msgstr ""
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_form
 msgid "Parties"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__fee_paid_manual
+msgid ""
+"Payments received without an invoice, e.g. cash or payments before invoicing"
+" was used."
 msgstr ""
 
 #. module: lawyer_case_management
@@ -1938,6 +1990,11 @@ msgstr ""
 
 #. module: lawyer_case_management
 #: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
+msgid "Total Invoiced"
+msgstr ""
+
+#. module: lawyer_case_management
+#: model_terms:ir.ui.view,arch_db:lawyer_case_management.view_law_case_list
 msgid "Total Profit"
 msgstr ""
 
@@ -1967,6 +2024,11 @@ msgstr ""
 #: model:ir.model.fields,help:lawyer_case_management.field_law_hearing__activity_exception_decoration
 #: model:ir.model.fields,help:lawyer_case_management.field_law_power_attorney__activity_exception_decoration
 msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: lawyer_case_management
+#: model:ir.model.fields,help:lawyer_case_management.field_law_case__fee_invoiced
+msgid "Untaxed amount of posted customer invoices, minus credit notes."
 msgstr ""
 
 #. module: lawyer_case_management
